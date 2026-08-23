@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Metro Vancouver Caribbean Food Directory — 35 businesses, verified listings, stable IDs. Find Jamaican, Trinidadian, Guyanese, Cuban restaurants in Vancouver, Surrey, Burnaby.">
+<meta name="keywords" content="Caribbean food Vancouver, Jamaican restaurant Surrey, Trinidadian roti, jerk chicken, oxtail, Caribbean directory">
+<title>Riddim & Spice — Metro Vancouver Caribbean Food Directory</title>
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--text:#f0f0f0;--muted:#888;--accent:#e6a817;--accent2:#d44d2e;--green:#2ecc71;--yellow:#f1c40f;--red:#e74c3c;--orange:#e67e22;--blue:#3498db;--purple:#9b59b6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:linear-gradient(135deg,#1a1a1a 0%,#0a0a0a 100%);padding:1.5rem 1rem;text-align:center;border-bottom:2px solid var(--accent)}
+header h1{font-size:1.6rem;color:var(--accent);margin-bottom:.3rem}
+header p{color:var(--muted);font-size:.9rem}
+.container{max-width:1200px;margin:0 auto;padding:1rem}
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem;align-items:center}
+.controls input,.controls select{flex:1 1 200px;padding:.7rem 1rem;border-radius:8px;border:1px solid #333;background:var(--card);color:var(--text);font-size:.95rem}
+.controls input:focus,.controls select:focus{outline:none;border-color:var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;font-size:.85rem;color:var(--muted)}
+.stat-badge{background:var(--card);padding:.35rem .7rem;border-radius:20px;border:1px solid #333}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.card{background:var(--card);border-radius:12px;padding:1.25rem;border:1px solid #222;transition:transform .15s,border-color .15s;cursor:pointer}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+.card-title{font-size:1.15rem;font-weight:600;color:var(--text)}
+.card-status{font-size:.7rem;padding:.25rem .6rem;border-radius:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.status-OPERATING{background:rgba(46,204,113,.15);color:var(--green)}
+.status-OPERATING_AT_RISK{background:rgba(241,196,15,.15);color:var(--yellow)}
+.status-CLOSED{background:rgba(231,76,60,.15);color:var(--red)}
+.status-UNVERIFIED{background:rgba(136,136,136,.15);color:var(--muted)}
+.status-PARTIALLY_VERIFIED{background:rgba(230,126,34,.15);color:var(--orange)}
+.status-VERIFIED_CLOSED{background:rgba(231,76,60,.15);color:var(--red)}
+.status-VERIFIED_WITH_WARNINGS{background:rgba(241,196,15,.15);color:var(--yellow)}
+.verification-badge{font-size:.65rem;padding:.15rem .4rem;border-radius:4px;margin-left:.3rem}
+.v-VERIFIED{background:rgba(46,204,113,.15);color:var(--green)}
+.v-VERIFIED_WITH_WARNINGS{background:rgba(241,196,15,.15);color:var(--yellow)}
+.v-PARTIALLY_VERIFIED{background:rgba(230,126,34,.15);color:var(--orange)}
+.v-UNVERIFIED{background:rgba(136,136,136,.15);color:var(--muted)}
+.v-VERIFIED_CLOSED{background:rgba(231,76,60,.15);color:var(--red)}
+.card-meta{font-size:.85rem;color:var(--muted);margin-bottom:.5rem}
+.card-cuisines{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
+.cuisine-tag{font-size:.75rem;padding:.2rem .55rem;border-radius:6px;background:rgba(230,168,23,.12);color:var(--accent);border:1px solid rgba(230,168,23,.25)}
+.card-details{font-size:.85rem;color:#bbb;margin-bottom:.5rem}
+.card-details strong{color:var(--text)}
+.card-menu{font-size:.8rem;color:var(--muted);margin-top:.5rem;padding-top:.5rem;border-top:1px solid #222}
+.card-warn{font-size:.8rem;color:var(--red);margin-top:.5rem;padding:.5rem;background:rgba(231,76,60,.08);border-radius:6px;border-left:3px solid var(--red)}
+.card-id{font-size:.65rem;color:#555;margin-top:.75rem;font-family:monospace}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;overflow-y:auto;padding:1rem}
+.modal.active{display:block}
+.modal-content{background:var(--card);max-width:700px;margin:2rem auto;border-radius:16px;padding:1.5rem;border:1px solid #333;position:relative}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+.modal h2{color:var(--accent);margin-bottom:1rem}
+.modal-section{margin-bottom:1.25rem}
+.modal-section h3{font-size:.9rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:.4rem}
+.modal-section p,.modal-section li{color:#ccc;font-size:.9rem}
+.modal-section ul{list-style:none;padding:0}
+.modal-section li{padding:.15rem 0}
+.hours-grid{display:grid;grid-template-columns:100px 1fr;gap:.3rem;font-size:.85rem;color:#ccc}
+.badge{display:inline-block;padding:.2rem .5rem;border-radius:4px;font-size:.75rem;margin-right:.3rem;margin-bottom:.3rem}
+.badge-delivery{background:rgba(46,204,113,.12);color:var(--green)}
+.badge-takeout{background:rgba(52,152,219,.12);color:#3498db}
+.badge-dinein{background:rgba(155,89,182,.12);color:#9b59b6}
+.badge-catering{background:rgba(230,168,23,.12);color:var(--accent)}
+.no-results{text-align:center;padding:3rem;color:var(--muted)}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-top:1px solid #222;margin-top:2rem}
+.compare-bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:2px solid var(--accent);padding:1rem;z-index:50;display:none;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:center}
+.compare-bar.active{display:flex}
+.compare-item{background:#1a1a1a;padding:.5rem 1rem;border-radius:8px;font-size:.85rem}
+.compare-btn{background:var(--accent);color:#000;border:none;padding:.6rem 1.2rem;border-radius:8px;font-weight:600;cursor:pointer}
+.link-checker{display:none;margin:1rem 0;padding:1rem;background:#1a1a1a;border-radius:10px;border:1px solid #333}
+.link-checker.active{display:block}
+.link-result{padding:.3rem 0;font-size:.85rem}
+.link-ok{color:var(--green)}
+.link-broken{color:var(--red)}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header h1{font-size:1.3rem}.modal-content{margin:1rem auto;padding:1rem}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Metro Vancouver Caribbean Food Directory",
+  "description": "Directory of Caribbean restaurants in Metro Vancouver including Jamaican, Trinidadian, Guyanese, and Cuban cuisines.",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Di Reggae Cafe",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "13593 King George Blvd",
+          "addressLocality": "Surrey",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(778) 996-2887",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Riddim & Spice",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1945 Commercial Dr",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(604) 215-9252",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Jambo Grill & Paan House",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "3219 Kingsway",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(604) 433-5060",
+        "servesCuisine": "East African",
+        "priceRange": "$$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Jamaican Mi Juicy",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "10355 152 Street",
+          "addressLocality": "Surrey",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Royals Jerk Spot Drive Thru",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "13551 105A Ave",
+          "addressLocality": "Surrey",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(604) 498-1233",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Tommie's Jerk",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "5337 180 St",
+          "addressLocality": "Surrey",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(604) 440-0261",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Calabash Bistro",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "428 Carrall St",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(604) 568-5882",
+        "servesCuisine": "Caribbean",
+        "priceRange": "$$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "Restaurant",
+        "name": "The Patty Shop",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "4019 MacDonald St",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(604) 738-2144",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+        "@type": "Restaurant",
+        "name": "The Lion's Den Cafe",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "651 E 15th Ave",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(604) 873-4555",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+        "@type": "Restaurant",
+        "name": "The Loft Lounge",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1184 Denman St #203",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(604) 602-1000",
+        "servesCuisine": "Caribbean",
+        "priceRange": "$$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Rehanah's Roti & Trinidadian",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2518 St Johns St",
+          "addressLocality": "Port Moody",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(604) 936-1969",
+        "servesCuisine": "Trinidadian",
+        "priceRange": "$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Baby Dhal Roti Shop",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2707 Commercial Drive",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "(604) 566-7684",
+        "servesCuisine": "Trinidadian",
+        "priceRange": "$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Yardie Grabz",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Kiss Yo Mama Jamaican Soul Food",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Elbo Jamaican Patties",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "item": {
+        "@type": "Restaurant",
+        "name": "MJ's Caribbean Cuisine",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "",
+          "addressLocality": "Surrey",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "",
+        "servesCuisine": "Jamaican",
+        "priceRange": "$$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Morgan's Harbour",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "",
+          "addressLocality": "Port Coquitlam",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "",
+        "servesCuisine": "Caribbean",
+        "priceRange": "$$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Rise Up Marketplace",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "",
+        "servesCuisine": "Caribbean",
+        "priceRange": "$$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Havana Vancouver",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1212 Commercial Drive",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "",
+        "servesCuisine": "Cuban",
+        "priceRange": "$$"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "item": {
+        "@type": "Restaurant",
+        "name": "Trade Winds",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "",
+          "addressLocality": "Vancouver",
+          "addressRegion": "BC",
+          "addressCountry": "CA"
+        },
+        "telephone": "",
+        "servesCuisine": "Caribbean",
+        "priceRange": "$$"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <h1>🌴 Riddim & Spice</h1>
+  <p>Metro Vancouver Caribbean Food Directory</p>
+</header>
+<div class="container">
+  <div class="controls">
+    <input type="text" id="search" placeholder="Search restaurants, dishes, neighborhoods...">
+    <select id="cityFilter"><option value="">All Cities</option></select>
+    <select id="statusFilter"><option value="">All Statuses</option></select>
+    <select id="cuisineFilter"><option value="">All Cuisines</option></select>
+    <select id="verifyFilter"><option value="">All Verification</option></select>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div style="margin-bottom:1rem">
+    <button onclick="toggleLinkChecker()" style="padding:.5rem 1rem;border-radius:8px;border:1px solid #333;background:var(--card);color:var(--text);cursor:pointer;font-size:.85rem">🔗 Link Health Check</button>
+    <button onclick="clearCompare()" style="padding:.5rem 1rem;border-radius:8px;border:1px solid #333;background:var(--card);color:var(--text);cursor:pointer;font-size:.85rem;margin-left:.5rem">Clear Compare</button>
+  </div>
+  <div class="link-checker" id="linkChecker"></div>
+  <div class="grid" id="grid"></div>
+  <div class="no-results" id="noResults" style="display:none">No businesses match your filters.</div>
+</div>
+<div class="compare-bar" id="compareBar">
+  <span style="color:var(--muted);font-size:.85rem">Compare:</span>
+  <div id="compareItems"></div>
+  <button class="compare-btn" onclick="doCompare()">Compare Now</button>
+</div>
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="modal" id="compareModal">
+  <div class="modal-content" style="max-width:900px">
+    <button class="modal-close" onclick="closeCompareModal()">&times;</button>
+    <div id="compareBody"></div>
+  </div>
+</div>
+<footer>
+  <p>Data reconstructed 2026-08-22. Stable IDs: business_001–business_035.</p>
+  <p>Verification queue: 111 open items. 5 CRITICAL.</p>
+  <p style="margin-top:.5rem"><a href="../advisory/index.html" style="color:var(--accent);text-decoration:none">→ Get food advice</a></p>
+</footer>
+<script>
+const directory = {"schema_version":"1.0.0","last_updated":"2026-08-22","region":"Metro Vancouver, British Columbia, Canada","total_records":35,"businesses":[{"business_id":"business_001","name":"Di Reggae Cafe","name_variants":["Di Reggae Cafe","Di Reggae Café"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":[],"location":{"address":"13593 King George Blvd","city":"Surrey","province":"BC","postal":"V3T 2V1","country":"Canada","neighborhood":"Whalley"},"contact":{"phone":"(778) 996-2887","website":"https://direggaecafe.ca","email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"monday":"1:00pm - 9:00pm","tuesday":"12:00pm - 9:00pm","wednesday":"12:00pm - 9:00pm","thursday":"12:00pm - 9:00pm","friday":"12:00pm - 11:00pm","saturday":"12:00pm - 11:00pm","sunday":"12:00pm - 7:00pm"},"online_ordering":true,"delivery":["UberEats","DoorDash","SkipTheDishes"],"takeout":true,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["Jerk Chicken","Curry Goat","Jamaican Beef Patty","Jerk Pork","Oxtail"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card","Apple Pay","Contactless"]},"featured_dish_ids":["dish_jerk_chicken","dish_curry_goat","dish_beef_patty"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Authentic Jamaican family-run restaurant. Very active on delivery platforms."},{"business_id":"business_002","name":"Riddim & Spice","name_variants":["Riddim & Spice","Riddim and Spice"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_caribbean"],"location":{"address":"1945 Commercial Dr","city":"Vancouver","province":"BC","postal":"V5N 4A8","country":"Canada","neighborhood":"Commercial Drive"},"contact":{"phone":"(604) 215-9252","website":"https://riddimspice.com","email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"monday":"12:00pm - 7:00pm","tuesday":"12:00pm - 7:00pm","wednesday":"12:00pm - 7:00pm","thursday":"12:00pm - 7:00pm","friday":"12:00pm - 7:00pm","saturday":"12:00pm - 7:00pm","sunday":"12:00pm - 7:00pm"},"online_ordering":true,"delivery":true,"takeout":true,"dine_in":true,"catering":null,"reservations":false},"menu_highlights":["Oxtail","Jerk Chicken","Curry Goat","Jamaican Patties","Roti Wraps","Fried Red Snapper"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$$","family_friendly":true,"outdoor_seating":true,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_oxtail","dish_jerk_chicken","dish_curry_goat"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Owner Andre's restaurant. Unassuming spot on Commercial Drive. No alcohol. Outdoor seating available. Bike parking. Good for groups."},{"business_id":"business_003","name":"Jambo Grill & Paan House","name_variants":["Jambo Grill","Jambo Grill & Paan House","Jambo Grill Tandoor & Paan House"],"cuisine_primary":"cuisine_east_african","cuisine_secondary":["cuisine_indian","cuisine_caribbean"],"location":{"address":"3219 Kingsway","city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":"Collingwood"},"contact":{"phone":"(604) 433-5060","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"monday":"11:00am - 1:00am","tuesday":"11:00am - 1:00am","wednesday":"11:00am - 1:00am","thursday":"11:00am - 1:00am","friday":"11:00am - 1:00am","saturday":"11:00am - 1:00am","sunday":"11:00am - 1:00am"},"online_ordering":null,"delivery":null,"takeout":true,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["BBQ Meat Platter","Masala Steak","Jungle Ribs","Tandoori Chicken","Pili Pili Mogo","Paan"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":"DISPUTED","alcohol":true},"atmosphere":{"price_level":"$$","family_friendly":true,"outdoor_seating":null,"parking":"Lot","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_masala_steak","dish_jungle_ribs"],"verification_status":"VERIFIED_WITH_WARNINGS","verification_date":"2026-08-22","notes":"CRITICAL: Halal status is DISPUTED. Multiple former staff and customers on Zabihah allege mixed halal/non-halal suppliers and use of non-halal sauces (oyster sauce). Owner denies claims. Serves alcohol. Khoja-style East African cooking with Indian influence."},{"business_id":"business_004","name":"Jamaican Mi Juicy","name_variants":["Jamaican Mi Juicy"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":[],"location":{"address":"10355 152 Street","city":"Surrey","province":"BC","postal":null,"country":"Canada","neighborhood":"Guildford"},"contact":{"phone":null,"website":"https://jamaicanmijuicy.ca","email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":null,"online_ordering":true,"delivery":["UberEats","DoorDash"],"takeout":true,"dine_in":true,"catering":true,"reservations":null},"menu_highlights":["Jerk Chicken Meal","Jerk Chicken Caesar Wrap","Jerk Chicken Rice Bowl","Curry Goat","Beef Patties","Natural Smoothies"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Mall Parking","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_jerk_chicken","dish_curry_goat"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Brick-and-mortar location opened Feb 2024 at Guildford Town Centre food court (beside A&W). Originally a food truck/stand. Active at festivals. Won best taste/presentation at Dragon Boat Festival."},{"business_id":"business_005","name":"Royals Jerk Spot Drive Thru","name_variants":["Royals Jerk Spot","Royal's Jerk Spot Drive Thru","Royals Jerk Spot Drive Thru"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_caribbean"],"location":{"address":"13551 105A Ave","city":"Surrey","province":"BC","postal":"V3T 2A9","country":"Canada","neighborhood":"Whalley"},"contact":{"phone":"(604) 498-1233","website":"https://www.royalsjerkspotdrivethru.com","email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"monday":"10:00am - 12:00am","tuesday":"10:00am - 12:00am","wednesday":"10:00am - 12:00am","thursday":"10:00am - 12:00am","friday":"9:00am - 2:00am","saturday":"9:00am - 2:00am","sunday":"9:00am - 12:00am"},"online_ordering":true,"delivery":["UberEats","DoorDash"],"takeout":true,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Jerk Chicken","Jerk Pork","Curry Goat","Oxtail","Fried Chicken"],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Drive-Thru + Lot","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_jerk_chicken","dish_jerk_pork","dish_curry_goat"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Drive-thru format. Open late. Very active on social media (TikTok)."},{"business_id":"business_006","name":"Tommie's Jerk","name_variants":["Tommie's Jerk","Tommies Jerk"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_caribbean","cuisine_african_american"],"location":{"address":"5337 180 St","city":"Surrey","province":"BC","postal":"V3S 4K5","country":"Canada","neighborhood":"Cloverdale"},"contact":{"phone":"(604) 440-0261","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"friday":"12:00pm - 8:00pm","saturday":"12:00pm - 8:00pm"},"online_ordering":true,"delivery":["UberEats","DoorDash","SkipTheDishes"],"takeout":true,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Jerk Chicken Burrito","Jamaican Jerk Nachos","Jerk Chicken Taco","Pineapple Lemonade"],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Lot","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_jerk_chicken"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Food stand behind a church in warehouse parking lot. Limited hours (Fri-Sat only). Also listed at 3033 King George Blvd and 5674 176 St — may have multiple stands or relocated."},{"business_id":"business_007","name":"Calabash Bistro","name_variants":["Calabash Bistro"],"cuisine_primary":"cuisine_caribbean","cuisine_secondary":["cuisine_jamaican","cuisine_guyanese"],"location":{"address":"428 Carrall St","city":"Vancouver","province":"BC","postal":"V6B","country":"Canada","neighborhood":"Gastown / Downtown Eastside"},"contact":{"phone":"(604) 568-5882","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING_AT_RISK","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":true,"catering":true,"reservations":true},"menu_highlights":["Jerk Chicken","Oxtail Stew","Curry Goat","Ackee and Saltfish","Kung Fu Roti","Coconut Dumplings","Calabash Wings"],"dietary":{"vegetarian_options":true,"vegan_options":true,"gluten_free_options":null,"halal":null,"alcohol":true},"atmosphere":{"price_level":"$$","family_friendly":null,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_jerk_chicken","dish_oxtail","dish_ackee_saltfish"],"verification_status":"VERIFIED_WITH_WARNINGS","verification_date":"2026-08-22","notes":"HIGH PRIORITY: Owner Cullin David (from Guyana) has publicly stated the business is at risk of closing due to DTES crime, violence, and liquor licensing issues. Opened 2010. Live music/DJ downstairs. Sister business: Rise Up Marketplace. Featured on 'You Gotta Eat Here'. Uber Eats closed Aug 2025."},{"business_id":"business_008","name":"The Patty Shop","name_variants":["The Patty Shop"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":[],"location":{"address":"4019 MacDonald St","city":"Vancouver","province":"BC","postal":"V6L 2N8","country":"Canada","neighborhood":"Arbutus Ridge"},"contact":{"phone":"(604) 738-2144","website":"https://facebook.com","email":null,"social":{"instagram":null,"facebook":"The Patty Shop"}},"operations":{"status":"OPERATING","hours":{"monday":"Closed","tuesday":"10:30am - 7:00pm","wednesday":"10:30am - 7:00pm","thursday":"10:30am - 7:00pm","friday":"10:30am - 7:00pm","saturday":"10:30am - 7:00pm","sunday":"Closed"},"online_ordering":null,"delivery":null,"takeout":true,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Jamaican Beef Patties","Curry Chicken Patties","Spinach Patties","Chicken Roti","Vegetable Roti"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card","Apple Pay","Contactless"]},"featured_dish_ids":["dish_beef_patty","dish_chicken_patty"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Family-run by Marilyn and Daryl McHardy for 40+ years. Cash-only historically but now accepts cards. Fresh and frozen patties available. Near Trafalgar school."},{"business_id":"business_009","name":"The Lion's Den Cafe","name_variants":["The Lion's Den Cafe","Lions Den Cafe"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_japanese","cuisine_caribbean"],"location":{"address":"651 E 15th Ave","city":"Vancouver","province":"BC","postal":"V5T","country":"Canada","neighborhood":"Mount Pleasant / Fraserhood"},"contact":{"phone":"(604) 873-4555","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING_AT_RISK","hours":{"monday":"Closed","tuesday":"Closed","wednesday":null,"thursday":null,"friday":null,"saturday":null,"sunday":null},"online_ordering":null,"delivery":null,"takeout":true,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["All-Day Breakfast","Jerk Chicken","Oxtail Stew","Curry Goat","Jerk Chicken Teriyaki","Jamaican Patties","Cornbread"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_jerk_chicken","dish_oxtail"],"verification_status":"VERIFIED_WITH_WARNINGS","verification_date":"2026-08-22","notes":"HIGH PRIORITY: Owner Ken Brooks (from Bahamas) suffered a stroke in 2016+. Business future uncertain. Kitchen needs costly upgrade. Fundraising ongoing. Japaribbean fusion (Japanese + Caribbean). Open nearly 20 years. Closed Mon-Tue per Yelp."},{"business_id":"business_010","name":"The Loft Lounge","name_variants":["The Loft Lounge","The Loft"],"cuisine_primary":"cuisine_caribbean","cuisine_secondary":["cuisine_jamaican"],"location":{"address":"1184 Denman St #203","city":"Vancouver","province":"BC","postal":"V6G 2M9","country":"Canada","neighborhood":"West End"},"contact":{"phone":"(604) 602-1000","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["Ackee and Saltfish","Slow Cooked Oxtail","Deep Fried Plantains","Cod Fritters","Jamaican Patties","Rum Cake"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":true},"atmosphere":{"price_level":"$$","family_friendly":null,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_ackee_saltfish","dish_oxtail"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Second floor location at Denman & Davie. Live music Fridays, jazz Sundays. Owner Richie Hussett also owns Di Reggae Cafe. Waterfront views."},{"business_id":"business_011","name":"Rehanah's Roti & Trinidadian","name_variants":["Rehanah's Roti & Trinidadian","Rehanah's Roti and Trinidadian"],"cuisine_primary":"cuisine_trinidadian","cuisine_secondary":["cuisine_caribbean","cuisine_indian"],"location":{"address":"2518 St Johns St","city":"Port Moody","province":"BC","postal":"V3H 2B3","country":"Canada","neighborhood":"Port Moody"},"contact":{"phone":"(604) 936-1969","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"monday":"11:30am - 5:00pm","tuesday":"11:30am - 5:00pm","wednesday":"11:30am - 5:00pm","thursday":"11:30am - 5:00pm","friday":"11:30am - 5:00pm","saturday":"11:30am - 5:00pm","sunday":"Closed"},"online_ordering":null,"delivery":null,"takeout":true,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["Goat Roti","Shrimp Roti","Beef Roti","Chicken Roti","Doubles","Pholourie"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_roti","dish_doubles"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Authentic Trinidadian. Limited hours. Call ahead recommended. Originally from Trinidad. Very small staff."},{"business_id":"business_012","name":"Baby Dhal Roti Shop","name_variants":["Baby Dhal Roti Shop","Baby Dhal"],"cuisine_primary":"cuisine_trinidadian","cuisine_secondary":["cuisine_caribbean","cuisine_indian"],"location":{"address":"2707 Commercial Drive","city":"Vancouver","province":"BC","postal":"V5N 4C5","country":"Canada","neighborhood":"Commercial Drive"},"contact":{"phone":"(604) 566-7684","website":"https://babydhalroti.com","email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"CLOSED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Goat Curry","Beef Curry","Shrimp Curry","Stewed Chicken","Oxtail","Pholourie","Aloo Pie","Doubles"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_roti","dish_doubles","dish_pholourie"],"verification_status":"VERIFIED_CLOSED","verification_date":"2026-08-22","notes":"CLOSED May 2026 after nearly 5 years on Commercial Drive. Local farm meats, fresh ingredients. Closed Tue-Mon per Yelp before closure."},{"business_id":"business_013","name":"Yardie Grabz","name_variants":["Yardie Grabz"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_caribbean"],"location":{"address":null,"city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":null,"online_ordering":null,"delivery":null,"takeout":true,"dine_in":null,"catering":true,"reservations":null},"menu_highlights":["BBQ Jerk Chicken","Baked Mac n Cheese","Spiced Beef Patty on Coco Bread","Coconut Johnny Cake","Braised Oxtail Stew","Chicken and Waffles","Ackee and Saltfish"],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":["dish_jerk_chicken","dish_ackee_saltfish","dish_oxtail"],"verification_status":"PARTIALLY_VERIFIED","verification_date":"2026-08-22","notes":"Ghost kitchen / grab-and-go operation. No fixed address found. Catering available. Limited public information."},{"business_id":"business_014","name":"Kiss Yo Mama Jamaican Soul Food","name_variants":["Kiss Yo Mama Jamaican Soul Food","Kiss Yo Mama"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_soul_food","cuisine_caribbean"],"location":{"address":null,"city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"Listed on Yelp as Caribbean option in Burnaby/Vancouver area. No detailed information recovered. Requires verification."},{"business_id":"business_015","name":"Elbo Jamaican Patties","name_variants":["Elbo Jamaican Patties","Elbo Patties"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":[],"location":{"address":null,"city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Wild Mushroom Patties","Jerk Chicken Patties","Spicy Beef Patties","Garden Chili Patties","Plantain Chips","Rum Cake"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":"$","family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":["dish_beef_patty","dish_chicken_patty"],"verification_status":"PARTIALLY_VERIFIED","verification_date":"2026-08-22","notes":"Available at The Drive Canteen and various retail locations. Fresh or frozen same-day pickup. Vegan/vegetarian options available."},{"business_id":"business_016","name":"MJ's Caribbean Cuisine","name_variants":["MJ's Caribbean Cuisine"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_caribbean"],"location":{"address":null,"city":"Surrey","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"Vancouver Farmers Markets vendor. Seasonal/rotating schedule. No fixed address."},{"business_id":"business_017","name":"Morgan's Harbour","name_variants":["Morgan's Harbour"],"cuisine_primary":"cuisine_caribbean","cuisine_secondary":[],"location":{"address":null,"city":"Port Coquitlam","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"Vancouver Farmers Markets vendor. Based in Port Coquitlam. Seasonal/rotating schedule."},{"business_id":"business_018","name":"Rise Up Marketplace","name_variants":["Rise Up Marketplace"],"cuisine_primary":"cuisine_caribbean","cuisine_secondary":["cuisine_jamaican"],"location":{"address":null,"city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Calabash Patties","Local Goods","Live Music"],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":["dish_beef_patty"],"verification_status":"PARTIALLY_VERIFIED","verification_date":"2026-08-22","notes":"Sister establishment to Calabash Bistro. Sells Calabash patties and locally-made goods. Hosts live music and community events. No fixed address found."},{"business_id":"business_019","name":"Havana Vancouver","name_variants":["Havana Vancouver","Havana"],"cuisine_primary":"cuisine_cuban","cuisine_secondary":["cuisine_caribbean","cuisine_latin_american"],"location":{"address":"1212 Commercial Drive","city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":"Commercial Drive"},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["Twice Fried Plantains","Pacific Snapper Ceviche","Grilled Octopus","Cubano Sandwich","Carnitas Tacos","Calle Ocho Salad"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":true},"atmosphere":{"price_level":"$$","family_friendly":null,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":[],"verification_status":"PARTIALLY_VERIFIED","verification_date":"2026-08-22","notes":"Long-running Commercial Drive establishment. Cuban flavors with West Coast flair. Closed for renovations until Jan 2025 per 2023 article — status unverified for 2026."},{"business_id":"business_020","name":"Trade Winds","name_variants":["Trade Winds"],"cuisine_primary":"cuisine_caribbean","cuisine_secondary":[],"location":{"address":null,"city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"CRITICAL: Last verified 2019 per original dataset. Must confirm 2026 operating status before any recommendation."},{"business_id":"business_021","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_022","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_023","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_024","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_025","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_026","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_027","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_028","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_029","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_030","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_031","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_032","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_033","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_034","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_035","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."}]};
+const cuisines = {"cuisine_jamaican":{"cuisine_id":"cuisine_jamaican","name":"Jamaican","region":"Jamaica","description":"Bold, aromatic cuisine built on allspice, scotch bonnet peppers, thyme, and slow-cooking techniques. Signature methods include jerk (smoke + spice marinade), curry (Indian-influenced), and stewing.","spice_profile":"Medium to very hot. Scotch bonnet peppers are traditional but heat levels vary by preparation.","key_ingredients":["Allspice (pimento)","Scotch bonnet pepper","Thyme","Ginger","Garlic","Coconut milk","Rice and peas (kidney beans)","Plantain","Yam","Ackee","Saltfish","Callaloo","Coco bread","Festival bread"],"dietary_notes":"Many dishes are naturally gluten-free. Vegetarian options exist (rice and peas, plantains, callaloo) but meat dominates. Vegan options limited but growing.","beginner_friendly":true,"served_at_business_ids":["business_001","business_002","business_004","business_005","business_006","business_007","business_009","business_010","business_013","business_014","business_016"]},"cuisine_trinidadian":{"cuisine_id":"cuisine_trinidadian","name":"Trinidadian","region":"Trinidad and Tobago","description":"Indo-Caribbean fusion featuring roti, doubles, and curries. Heavy Indian influence with Caribbean adaptations. Street food culture is central.","spice_profile":"Medium to hot. Cumin, curry, and pepper sauce are staples. Heat is often adjustable.","key_ingredients":["Cumin","Curry powder","Chadon beni (culantro)","Tamarind","Mango","Chickpeas","Roti","Dhal","Pholourie","Doubles"],"dietary_notes":"Excellent vegetarian options (doubles, pholourie, aloo pie). Many curries can be made vegan. Gluten present in roti.","beginner_friendly":true,"served_at_business_ids":["business_011","business_012","business_015"]},"cuisine_east_african":{"cuisine_id":"cuisine_east_african","name":"East African","region":"East Africa (Uganda, Kenya, Tanzania)","description":"Grilled meats, stews, and Indian-influenced dishes. Khoja-style cooking blends African, Indian, and Arabic traditions.","spice_profile":"Medium. Heavy use of masala, pilipili (chili), and tamarind. Less fiery than Jamaican.","key_ingredients":["Masala","Pili pili","Cassava (mogo)","Naan","Chapati","Goat","Beef","Chicken","Tamarind","Coconut"],"dietary_notes":"Halal claims are DISPUTED at Jambo Grill. Meat-heavy but vegetarian options available.","beginner_friendly":true,"served_at_business_ids":["business_003"]},"cuisine_caribbean":{"cuisine_id":"cuisine_caribbean","name":"Caribbean (General)","region":"Caribbean Islands","description":"Pan-Caribbean cuisine drawing from Jamaican, Trinidadian, Guyanese, Cuban, and other island traditions. Often fusion-focused in Vancouver.","spice_profile":"Variable. Depends on specific island influence.","key_ingredients":["Plantain","Rice and peas","Coconut","Rum","Allspice","Thyme","Scotch bonnet","Curry","Callaloo"],"dietary_notes":"Wide range of options. Many restaurants offer vegetarian and some vegan choices.","beginner_friendly":true,"served_at_business_ids":["business_002","business_007","business_010","business_013","business_017","business_018"]},"cuisine_guyanese":{"cuisine_id":"cuisine_guyanese","name":"Guyanese","region":"Guyana","description":"South American-Caribbean-Indian fusion. Pepperpot, curry, and cook-up rice are staples.","spice_profile":"Medium. Indian curry influence with Caribbean heat.","key_ingredients":["Cassareep","Cassava","Plantain","Curry","Roti","Seven curry","Pepperpot"],"dietary_notes":"Good vegetarian options due to Indian influence.","beginner_friendly":true,"served_at_business_ids":["business_007"]},"cuisine_cuban":{"cuisine_id":"cuisine_cuban","name":"Cuban","region":"Cuba","description":"Spanish-Caribbean fusion with emphasis on pork, rice, beans, and tropical fruits. Less spicy than Jamaican.","spice_profile":"Mild to medium. Sofrito base (garlic, onion, pepper, tomato). Not traditionally fiery.","key_ingredients":["Pork","Black beans","Rice","Plantain","Yuca","Mojo","Sofrito","Rum"],"dietary_notes":"Meat-heavy but rice/bean dishes are vegetarian-friendly. Often gluten-free naturally.","beginner_friendly":true,"served_at_business_ids":["business_019"]},"cuisine_indian_caribbean":{"cuisine_id":"cuisine_indian_caribbean","name":"Indo-Caribbean","region":"Caribbean (Indian diaspora)","description":"Indian cooking techniques adapted to Caribbean ingredients. Curries, roti, and doubles are central.","spice_profile":"Medium to hot. Curry-forward with scotch bonnet heat.","key_ingredients":["Curry","Roti","Chickpeas","Potato","Pumpkin","Okra","Mango","Tamarind"],"dietary_notes":"Excellent vegetarian and vegan options.","beginner_friendly":true,"served_at_business_ids":["business_003","business_011","business_012","business_015"]},"cuisine_japanese_caribbean":{"cuisine_id":"cuisine_japanese_caribbean","name":"Japaribbean","region":"Fusion","description":"Japanese-Caribbean fusion. Rare but present at Lion's Den Cafe.","spice_profile":"Mild to medium. Japanese restraint meets Caribbean spice.","key_ingredients":["Teriyaki","Jerk seasoning","Rice","Beans","Cornbread"],"dietary_notes":"Limited data.","beginner_friendly":true,"served_at_business_ids":["business_009"]},"cuisine_soul_food":{"cuisine_id":"cuisine_soul_food","name":"Soul Food","region":"African American / Southern US","description":"African American Southern cuisine with Caribbean crossover at some establishments.","spice_profile":"Mild to medium. Comfort-food focused.","key_ingredients":["Fried chicken","Mac and cheese","Collard greens","Cornbread","Yams"],"dietary_notes":"Meat-heavy. Vegetarian sides available.","beginner_friendly":true,"served_at_business_ids":["business_014"]}};
+let compareList=[];
+
+function getCuisineName(id){return cuisines[id]?cuisines[id].name:id}
+function getStatusClass(s){return 'status-'+s}
+function getVerifyClass(v){return 'v-'+v}
+
+function render(){
+  const search=document.getElementById('search').value.toLowerCase();
+  const city=document.getElementById('cityFilter').value;
+  const status=document.getElementById('statusFilter').value;
+  const cuisine=document.getElementById('cuisineFilter').value;
+  const verify=document.getElementById('verifyFilter').value;
+  const grid=document.getElementById('grid');
+  const noResults=document.getElementById('noResults');
+
+  const filtered=directory.businesses.filter(b=>{
+    if(!b.name && b.verification_status==='UNVERIFIED') return false;
+    const text=(b.name||'')+' '+(b.location.address||'')+' '+(b.location.city||'')+' '+(b.location.neighborhood||'')+' '+(b.menu_highlights?b.menu_highlights.join(' '):'');
+    if(search && !text.toLowerCase().includes(search)) return false;
+    if(city && b.location.city!==city) return false;
+    if(status && b.operations.status!==status) return false;
+    if(cuisine && b.cuisine_primary!==cuisine && !b.cuisine_secondary.includes(cuisine)) return false;
+    if(verify && b.verification_status!==verify) return false;
+    return true;
+  });
+
+  document.getElementById('stats').innerHTML=
+    '<span class="stat-badge">Showing '+filtered.length+' / '+directory.businesses.filter(b=>b.name).length+' with data</span>'+
+    '<span class="stat-badge">'+filtered.filter(b=>b.operations.status==='OPERATING').length+' Operating</span>'+
+    '<span class="stat-badge">'+filtered.filter(b=>b.operations.status==='OPERATING_AT_RISK').length+' At Risk</span>'+
+    '<span class="stat-badge">'+filtered.filter(b=>b.operations.status==='CLOSED'||b.operations.status==='VERIFIED_CLOSED').length+' Closed</span>';
+
+  if(filtered.length===0){grid.innerHTML='';noResults.style.display='block';return}
+  noResults.style.display='none';
+
+  grid.innerHTML=filtered.map(b=>`
+    <div class="card" onclick="openModal('${b.business_id}')">
+      <div class="card-header">
+        <div class="card-title">${b.name||'(Unnamed)'}
+          <span class="verification-badge ${getVerifyClass(b.verification_status)}">${b.verification_status.replace(/_/g,' ')}</span>
+        </div>
+        <div class="card-status ${getStatusClass(b.operations.status)}">${b.operations.status.replace(/_/g,' ')}</div>
+      </div>
+      <div class="card-meta">${b.location.address||''} ${b.location.city?','+b.location.city:''} ${b.location.neighborhood?'· '+b.location.neighborhood:''}</div>
+      <div class="card-cuisines">
+        ${b.cuisine_primary?`<span class="cuisine-tag">${getCuisineName(b.cuisine_primary)}</span>`:''}
+        ${b.cuisine_secondary.map(c=>`<span class="cuisine-tag">${getCuisineName(c)}</span>`).join('')}
+      </div>
+      <div class="card-details">
+        ${b.contact.phone?`<strong>📞</strong> ${b.contact.phone}<br>`:''}
+        ${b.contact.website?`<strong>🌐</strong> <a href="${b.contact.website}" target="_blank" style="color:var(--accent)" onclick="event.stopPropagation()">Website</a><br>`:''}
+        ${b.atmosphere.price_level?`<strong>💰</strong> ${b.atmosphere.price_level}<br>`:''}
+      </div>
+      ${b.menu_highlights.length?`<div class="card-menu">🍽 ${b.menu_highlights.slice(0,4).join(', ')}${b.menu_highlights.length>4?'...':''}</div>`:''}
+      ${b.verification_status==='VERIFIED_WITH_WARNINGS'||b.notes.includes('CRITICAL')||b.notes.includes('HIGH')?`<div class="card-warn">⚠️ ${b.notes.split('.')[0]}</div>`:''}
+      <div class="card-id">${b.business_id}</div>
+      <button onclick="event.stopPropagation();addToCompare('${b.business_id}')" style="margin-top:.5rem;padding:.3rem .7rem;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:.75rem;cursor:pointer">+ Compare</button>
+    </div>
+  `).join('');
+}
+
+function openModal(bid){
+  const b=directory.businesses.find(x=>x.business_id===bid);
+  if(!b)return;
+  const m=document.getElementById('modalBody');
+  let html=`<h2>${b.name||'(Unnamed)'}</h2>`;
+  html+=`<div style="margin-bottom:1rem"><span class="card-status ${getStatusClass(b.operations.status)}">${b.operations.status.replace(/_/g,' ')}</span> <span class="verification-badge ${getVerifyClass(b.verification_status)}">${b.verification_status.replace(/_/g,' ')}</span> <span style="color:var(--muted);font-size:.85rem">${b.business_id}</span></div>`;
+
+  html+=`<div class="modal-section"><h3>Location</h3>`;
+  if(b.location.address) html+=`<p>${b.location.address}</p>`;
+  if(b.location.city) html+=`<p>${b.location.city}, ${b.location.province} ${b.location.postal||''}</p>`;
+  if(b.location.neighborhood) html+=`<p>Neighborhood: ${b.location.neighborhood}</p>`;
+  html+=`</div>`;
+
+  html+=`<div class="modal-section"><h3>Contact</h3>`;
+  if(b.contact.phone) html+=`<p>📞 ${b.contact.phone}</p>`;
+  if(b.contact.website) html+=`<p>🌐 <a href="${b.contact.website}" target="_blank" style="color:var(--accent)">${b.contact.website}</a></p>`;
+  html+=`</div>`;
+
+  if(b.operations.hours){
+    html+=`<div class="modal-section"><h3>Hours</h3><div class="hours-grid">`;
+    const days=['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
+    days.forEach(d=>{if(b.operations.hours[d]) html+=`<div>${d.charAt(0).toUpperCase()+d.slice(1)}</div><div>${b.operations.hours[d]}</div>`});
+    html+=`</div></div>`;
+  }
+
+  html+=`<div class="modal-section"><h3>Services</h3>`;
+  const svcs=[];
+  if(b.operations.dine_in) svcs.push('<span class="badge badge-dinein">Dine-In</span>');
+  if(b.operations.takeout) svcs.push('<span class="badge badge-takeout">Takeout</span>');
+  if(b.operations.delivery) svcs.push('<span class="badge badge-delivery">Delivery</span>');
+  if(b.operations.catering) svcs.push('<span class="badge badge-catering">Catering</span>');
+  html+=svcs.join('')||'<p style="color:var(--muted)">No services verified</p>';
+  html+=`</div>`;
+
+  if(b.menu_highlights.length){
+    html+=`<div class="modal-section"><h3>Menu Highlights</h3><ul>`;
+    b.menu_highlights.forEach(d=>html+=`<li>• ${d}</li>`);
+    html+=`</ul></div>`;
+  }
+
+  html+=`<div class="modal-section"><h3>Dietary</h3>`;
+  html+=`<p>Vegetarian: ${b.dietary.vegetarian_options===true?'✅ Yes':b.dietary.vegetarian_options===false?'❌ No':'❓ Unknown'}</p>`;
+  html+=`<p>Vegan: ${b.dietary.vegan_options===true?'✅ Yes':b.dietary.vegan_options===false?'❌ No':'❓ Unknown'}</p>`;
+  html+=`<p>Gluten-Free: ${b.dietary.gluten_free_options===true?'✅ Yes':b.dietary.gluten_free_options===false?'❌ No':'❓ Unknown'}</p>`;
+  html+=`<p>Halal: ${b.dietary.halal==='DISPUTED'?'⚠️ DISPUTED — See Notes':b.dietary.halal===true?'✅ Yes':b.dietary.halal===false?'❌ No':'❓ Unknown'}</p>`;
+  html+=`<p>Alcohol: ${b.dietary.alcohol===true?'🍺 Yes':b.dietary.alcohol===false?'❌ No':'❓ Unknown'}</p>`;
+  html+=`</div>`;
+
+  if(b.notes) html+=`<div class="modal-section"><h3>Notes</h3><p style="color:var(--yellow)">${b.notes}</p></div>`;
+
+  html+=`<div style="margin-top:1.5rem;text-align:center"><a href="../advisory/index.html" style="color:var(--accent);text-decoration:none;font-size:.9rem">→ Get food advice for this area</a></div>`;
+
+  m.innerHTML=html;
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('active')}
+function closeCompareModal(){document.getElementById('compareModal').classList.remove('active')}
+
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.getElementById('compareModal').addEventListener('click',e=>{if(e.target.id==='compareModal')closeCompareModal()});
+
+function addToCompare(bid){
+  if(compareList.includes(bid))return;
+  if(compareList.length>=3){alert('Compare max 3 businesses');return}
+  compareList.push(bid);
+  updateCompareBar();
+}
+function clearCompare(){compareList=[];updateCompareBar()}
+function updateCompareBar(){
+  const bar=document.getElementById('compareBar');
+  const items=document.getElementById('compareItems');
+  if(compareList.length===0){bar.classList.remove('active');return}
+  bar.classList.add('active');
+  items.innerHTML=compareList.map(bid=>{
+    const b=directory.businesses.find(x=>x.business_id===bid);
+    return `<span class="compare-item">${b?b.name:bid} <span style="cursor:pointer;color:var(--red)" onclick="compareList=compareList.filter(x=>x!=='${bid}');updateCompareBar()">×</span></span>`;
+  }).join('');
+}
+function doCompare(){
+  if(compareList.length<2){alert('Select at least 2 businesses');return}
+  const businesses=compareList.map(bid=>directory.businesses.find(x=>x.business_id===bid)).filter(Boolean);
+  let html='<h2 style="color:var(--accent);margin-bottom:1rem">Restaurant Comparison</h2>';
+  html+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9rem">';
+  html+='<tr style="border-bottom:2px solid var(--accent)"><th style="text-align:left;padding:.5rem">Feature</th>'+businesses.map(b=>`<th style="text-align:left;padding:.5rem">${b.name}</th>`).join('')+'</tr>';
+
+  const rows=[
+    ['Status',b=>b.operations.status.replace(/_/g,' ')],
+    ['Cuisine',b=>[b.cuisine_primary,...b.cuisine_secondary].filter(Boolean).map(id=>getCuisineName(id)).join(', ')],
+    ['Address',b=>`${b.location.address||''}, ${b.location.city||''}`],
+    ['Phone',b=>b.contact.phone||'—'],
+    ['Website',b=>b.contact.website?`<a href="${b.contact.website}" target="_blank" style="color:var(--accent)">Link</a>`:'—'],
+    ['Price',b=>b.atmosphere.price_level||'—'],
+    ['Dine-In',b=>b.operations.dine_in?'✅':'❌'],
+    ['Takeout',b=>b.operations.takeout?'✅':'❌'],
+    ['Delivery',b=>b.operations.delivery?'✅':'❌'],
+    ['Catering',b=>b.operations.catering?'✅':'❌'],
+    ['Vegetarian',b=>b.dietary.vegetarian_options===true?'✅':b.dietary.vegetarian_options===false?'❌':'❓'],
+    ['Vegan',b=>b.dietary.vegan_options===true?'✅':b.dietary.vegan_options===false?'❌':'❓'],
+    ['Gluten-Free',b=>b.dietary.gluten_free_options===true?'✅':b.dietary.gluten_free_options===false?'❌':'❓'],
+    ['Halal',b=>b.dietary.halal==='DISPUTED'?'⚠️ Disputed':b.dietary.halal===true?'✅':b.dietary.halal===false?'❌':'❓'],
+    ['Alcohol',b=>b.dietary.alcohol===true?'🍺 Yes':b.dietary.alcohol===false?'❌':'❓'],
+    ['Verification',b=>b.verification_status.replace(/_/g,' ')],
+  ];
+
+  rows.forEach(([label,fn])=>{
+    html+=`<tr style="border-bottom:1px solid #222"><td style="padding:.5rem;color:var(--muted)">${label}</td>`+businesses.map(b=>`<td style="padding:.5rem">${fn(b)}</td>`).join('')+'</tr>';
+  });
+
+  html+='</table></div>';
+  html+='<div style="margin-top:1rem"><button onclick="closeCompareModal()" style="padding:.5rem 1rem;border-radius:8px;border:1px solid #333;background:var(--card);color:var(--text);cursor:pointer">Close</button></div>';
+  document.getElementById('compareBody').innerHTML=html;
+  document.getElementById('compareModal').classList.add('active');
+}
+
+function toggleLinkChecker(){
+  const el=document.getElementById('linkChecker');
+  el.classList.toggle('active');
+  if(el.classList.contains('active')) runLinkCheck();
+}
+function runLinkCheck(){
+  const el=document.getElementById('linkChecker');
+  el.innerHTML='<h4 style="color:var(--accent);margin-bottom:.5rem">🔗 Link Health Check</h4><p style="color:var(--muted);font-size:.85rem">Checking website links...</p>';
+
+  const businesses=directory.businesses.filter(b=>b.contact.website);
+  let results=[];
+
+  businesses.forEach(b=>{
+    try{
+      const url=new URL(b.contact.website);
+      const isHttps=url.protocol==='https:';
+      const hasDomain=url.hostname.includes('.');
+      const looksValid=isHttps && hasDomain && !url.hostname.includes('facebook.com');
+      results.push({name:b.name,url:b.contact.website,ok:looksValid,reason:looksValid?'HTTPS valid':(url.hostname.includes('facebook.com')?'Facebook page (limited)':'Check manually')});
+    }catch(e){
+      results.push({name:b.name,url:b.contact.website,ok:false,reason:'Invalid URL format'});
+    }
+  });
+
+  el.innerHTML='<h4 style="color:var(--accent);margin-bottom:.5rem">🔗 Link Health Check</h4>'+
+    results.map(r=>`<div class="link-result ${r.ok?'link-ok':'link-broken'}">${r.ok?'✅':'⚠️'} <strong>${r.name}</strong> — ${r.url} <span style="color:var(--muted)">(${r.reason})</span></div>`).join('')+
+    '<p style="color:var(--muted);font-size:.8rem;margin-top:.5rem">Note: This is a static check. Live link verification requires server-side testing.</p>';
+}
+
+const cities=[...new Set(directory.businesses.map(b=>b.location.city).filter(Boolean))].sort();
+const statuses=[...new Set(directory.businesses.map(b=>b.operations.status).filter(Boolean))].sort();
+const cuisineIds=[...new Set(directory.businesses.flatMap(b=>[b.cuisine_primary,...b.cuisine_secondary]).filter(Boolean))].sort();
+const verifyStatuses=[...new Set(directory.businesses.map(b=>b.verification_status).filter(Boolean))].sort();
+
+document.getElementById('cityFilter').innerHTML='<option value="">All Cities</option>'+cities.map(c=>`<option value="${c}">${c}</option>`).join('');
+document.getElementById('statusFilter').innerHTML='<option value="">All Statuses</option>'+statuses.map(s=>`<option value="${s}">${s.replace(/_/g,' ')}</option>`).join('');
+document.getElementById('cuisineFilter').innerHTML='<option value="">All Cuisines</option>'+cuisineIds.map(id=>`<option value="${id}">${getCuisineName(id)}</option>`).join('');
+document.getElementById('verifyFilter').innerHTML='<option value="">All Verification</option>'+verifyStatuses.map(v=>`<option value="${v}">${v.replace(/_/g,' ')}</option>`).join('');
+
+['search','cityFilter','statusFilter','cuisineFilter','verifyFilter'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+
+render();
+
+// Check if advisory sent us a business to open
+const openBiz = localStorage.getItem('openBiz');
+if(openBiz){localStorage.removeItem('openBiz');openModal(openBiz);}
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Riddim & Spice Food Advisory — personalized Caribbean food recommendations for Metro Vancouver. Spice guides, dietary advice, restaurant comparisons, beginner guides.">
+<title>Riddim & Spice — Food Advisory</title>
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--text:#f0f0f0;--muted:#888;--accent:#e6a817;--accent2:#d44d2e;--green:#2ecc71;--yellow:#f1c40f;--red:#e74c3c;--blue:#3498db;--purple:#9b59b6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:linear-gradient(135deg,#1a1a1a 0%,#0a0a0a 100%);padding:1.5rem 1rem;text-align:center;border-bottom:2px solid var(--accent2)}
+header h1{font-size:1.6rem;color:var(--accent2);margin-bottom:.3rem}
+header p{color:var(--muted);font-size:.9rem}
+.container{max-width:900px;margin:0 auto;padding:1rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;border-bottom:1px solid #333;padding-bottom:.5rem}
+.tab-btn{padding:.6rem 1.2rem;border-radius:8px;border:none;background:var(--card);color:var(--muted);cursor:pointer;font-size:.9rem;transition:all .15s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{background:var(--accent2);color:#fff}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.card{background:var(--card);border-radius:12px;padding:1.25rem;border:1px solid #222;margin-bottom:1rem}
+.card h3{color:var(--accent2);margin-bottom:.5rem;font-size:1.1rem}
+.card p,.card li{color:#ccc;font-size:.9rem}
+.card ul{list-style:none;padding:0;margin:.5rem 0}
+.card li{padding:.25rem 0;border-bottom:1px solid #1a1a1a}
+.card li:last-child{border-bottom:none}
+
+/* Wizard */
+.wizard-step{display:none}
+.wizard-step.active{display:block;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.wizard-option{display:block;width:100%;text-align:left;padding:1rem;margin-bottom:.5rem;background:var(--card);border:1px solid #333;border-radius:10px;color:var(--text);cursor:pointer;font-size:.95rem;transition:all .15s}
+.wizard-option:hover{border-color:var(--accent2);background:#1a1a1a}
+.wizard-progress{height:4px;background:#333;border-radius:2px;margin-bottom:1rem;overflow:hidden}
+.wizard-progress-bar{height:100%;background:var(--accent2);transition:width .3s}
+.wizard-nav{display:flex;gap:.5rem;margin-top:1rem}
+.wizard-nav button{padding:.5rem 1rem;border-radius:8px;border:1px solid #333;background:var(--card);color:var(--text);cursor:pointer;font-size:.85rem}
+.wizard-nav button.primary{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+
+/* Results */
+.recommendation-box{background:linear-gradient(135deg,#1a1a1a,#141414);border:1px solid var(--accent);border-radius:12px;padding:1.25rem;margin:1rem 0}
+.recommendation-box h4{color:var(--accent);margin-bottom:.5rem}
+.warn-box{background:rgba(231,76,60,.08);border:1px solid rgba(231,76,60,.3);border-radius:10px;padding:1rem;margin:.5rem 0;color:#ff9999}
+.info-box{background:rgba(52,152,219,.08);border:1px solid rgba(52,152,219,.3);border-radius:10px;padding:1rem;margin:.5rem 0;color:#99ccff}
+.success-box{background:rgba(46,204,113,.08);border:1px solid rgba(46,204,113,.3);border-radius:10px;padding:1rem;margin:.5rem 0;color:#99ff99}
+
+/* Dish cards */
+.dish-card{display:flex;gap:1rem;background:var(--card);border-radius:10px;padding:1rem;border:1px solid #222;margin-bottom:.75rem;align-items:flex-start}
+.dish-spice{flex-shrink:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.8rem}
+.dish-info{flex:1}
+.dish-info h4{color:var(--text);margin-bottom:.2rem}
+.dish-info p{color:var(--muted);font-size:.85rem}
+.dish-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
+.tag{font-size:.7rem;padding:.15rem .4rem;border-radius:4px;background:rgba(230,168,23,.1);color:var(--accent);border:1px solid rgba(230,168,23,.2)}
+.tag-veg{background:rgba(46,204,113,.1);color:var(--green);border-color:rgba(46,204,113,.2)}
+.tag-gf{background:rgba(52,152,219,.1);color:var(--blue);border-color:rgba(52,152,219,.2)}
+
+/* Comparison */
+.compare-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+.compare-table th{text-align:left;padding:.5rem;border-bottom:2px solid var(--accent);color:var(--accent)}
+.compare-table td{padding:.5rem;border-bottom:1px solid #222}
+
+/* Selectors */
+.selector-group{margin:1rem 0}
+.selector-label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:.3rem}
+input[type="range"]{width:100%;margin:.5rem 0}
+.checkbox-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.checkbox-option{padding:.4rem .8rem;border-radius:6px;border:1px solid #333;background:var(--card);color:var(--text);cursor:pointer;font-size:.85rem}
+.checkbox-option.active{background:var(--accent);color:#000;border-color:var(--accent)}
+
+/* FAQ */
+.faq-item{margin-bottom:.5rem;border:1px solid #222;border-radius:8px;overflow:hidden}
+.faq-q{padding:1rem;background:var(--card);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
+.faq-q:hover{background:#1a1a1a}
+.faq-a{padding:1rem;background:#0f0f0f;display:none;font-size:.85rem;color:#ccc}
+.faq-a.active{display:block}
+.faq-icon{transition:transform .2s}
+.faq-icon.open{transform:rotate(180deg)}
+
+/* Biz links */
+.biz-link{display:inline-block;padding:.4rem .8rem;border-radius:6px;background:rgba(230,168,23,.1);color:var(--accent);text-decoration:none;font-size:.8rem;margin:.2rem .2rem 0 0;border:1px solid rgba(230,168,23,.2)}
+.biz-link:hover{background:rgba(230,168,23,.2)}
+
+/* Spice scale */
+.spice-scale{display:flex;gap:.3rem;margin:.5rem 0}
+.spice-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:bold;border:2px solid #333;cursor:pointer;transition:all .15s}
+.spice-dot:hover{transform:scale(1.1)}
+.spice-0{background:#2ecc71;color:#000}
+.spice-1{background:#f1c40f;color:#000}
+.spice-2{background:#e67e22;color:#fff}
+.spice-3{background:#e74c3c;color:#fff}
+.spice-4{background:#8e44ad;color:#fff}
+
+/* Guide nav */
+.guide-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.guide-btn{padding:.5rem 1rem;border-radius:8px;border:1px solid #333;background:var(--card);color:var(--text);cursor:pointer;font-size:.85rem}
+.guide-btn:hover{border-color:var(--accent)}
+.guide-btn.active{background:var(--accent);color:#000;border-color:var(--accent)}
+
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-top:1px solid #222;margin-top:2rem}
+@media(max-width:600px){.dish-card{flex-direction:column}.dish-spice{margin-bottom:.5rem}header h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌶️ Riddim & Spice Advisory</h1>
+  <p>Your personalized guide to Caribbean food in Metro Vancouver</p>
+</header>
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('advisor', this)">🧭 Advisor</button>
+    <button class="tab-btn" onclick="showTab('wizard', this)">🔮 Wizard</button>
+    <button class="tab-btn" onclick="showTab('compare', this)">⚖️ Compare</button>
+    <button class="tab-btn" onclick="showTab('ifyoulike', this)">🔄 If You Like...</button>
+    <button class="tab-btn" onclick="showTab('cuisines', this)">🍛 Cuisines</button>
+    <button class="tab-btn" onclick="showTab('dishes', this)">🍗 Dishes</button>
+    <button class="tab-btn" onclick="showTab('guides', this)">📖 Guides</button>
+    <button class="tab-btn" onclick="showTab('faq', this)">❓ FAQ</button>
+  </div>
+
+  <!-- ADVISOR TAB -->
+  <div id="advisor" class="tab-content active">
+    <div class="card">
+      <h3>Quick Scenario Advisor</h3>
+      <p style="color:var(--muted);margin-bottom:1rem">Click a scenario for instant recommendations.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem">
+        <button class="wizard-option" onclick="runScenario('first_time')">🆕 First Timer</button>
+        <button class="wizard-option" onclick="runScenario('spice_mild')">😌 Mild Please</button>
+        <button class="wizard-option" onclick="runScenario('spice_hot')">🔥 Bring the Heat</button>
+        <button class="wizard-option" onclick="runScenario('family')">👨‍👩‍👧‍👦 Family Dining</button>
+        <button class="wizard-option" onclick="runScenario('date_night')">💃 Date Night</button>
+        <button class="wizard-option" onclick="runScenario('vegetarian')">🥬 Vegetarian/Vegan</button>
+        <button class="wizard-option" onclick="runScenario('halal')">☪️ Halal</button>
+        <button class="wizard-option" onclick="runScenario('catering')">🎉 Catering/Event</button>
+      </div>
+    </div>
+    <div id="advisorResponse"></div>
+  </div>
+
+  <!-- WIZARD TAB -->
+  <div id="wizard" class="tab-content">
+    <div class="card">
+      <h3>🔮 Personalized Recommendation Wizard</h3>
+      <p style="color:var(--muted);margin-bottom:1rem">Answer a few questions and get a tailored recommendation.</p>
+      <div class="wizard-progress"><div class="wizard-progress-bar" id="wizardBar" style="width:0%"></div></div>
+
+      <div class="wizard-step active" id="wStep1">
+        <h4 style="margin-bottom:1rem">What's your spice tolerance?</h4>
+        <div class="spice-scale">
+          <div class="spice-dot spice-0" onclick="setSpice(0)" title="No Heat">0</div>
+          <div class="spice-dot spice-1" onclick="setSpice(1)" title="Mild">1</div>
+          <div class="spice-dot spice-2" onclick="setSpice(2)" title="Medium">2</div>
+          <div class="spice-dot spice-3" onclick="setSpice(3)" title="Hot">3</div>
+          <div class="spice-dot spice-4" onclick="setSpice(4)" title="Very Hot">4</div>
+        </div>
+        <p id="spiceLabel" style="color:var(--muted);margin-top:.5rem">Select a level</p>
+        <div class="wizard-nav">
+          <button class="primary" onclick="nextWizard(2)" id="wNext1" disabled>Next →</button>
+        </div>
+      </div>
+
+      <div class="wizard-step" id="wStep2">
+        <h4 style="margin-bottom:1rem">Any dietary restrictions?</h4>
+        <div class="checkbox-group">
+          <div class="checkbox-option" onclick="toggleDiet(this,'vegetarian')">Vegetarian</div>
+          <div class="checkbox-option" onclick="toggleDiet(this,'vegan')">Vegan</div>
+          <div class="checkbox-option" onclick="toggleDiet(this,'gluten_free')">Gluten-Free</div>
+          <div class="checkbox-option" onclick="toggleDiet(this,'halal')">Halal</div>
+          <div class="checkbox-option" onclick="toggleDiet(this,'dairy_free')">Dairy-Free</div>
+        </div>
+        <div class="wizard-nav">
+          <button onclick="prevWizard(1)">← Back</button>
+          <button class="primary" onclick="nextWizard(3)">Next →</button>
+        </div>
+      </div>
+
+      <div class="wizard-step" id="wStep3">
+        <h4 style="margin-bottom:1rem">What's the occasion?</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem">
+          <button class="wizard-option" onclick="setOccasion('casual')">😎 Casual Meal</button>
+          <button class="wizard-option" onclick="setOccasion('first_time')">🆕 First Time</button>
+          <button class="wizard-option" onclick="setOccasion('family')">👨‍👩‍👧‍👦 Family</button>
+          <button class="wizard-option" onclick="setOccasion('date')">💃 Date Night</button>
+          <button class="wizard-option" onclick="setOccasion('group')">🎉 Group/Party</button>
+          <button class="wizard-option" onclick="setOccasion('quick')">⚡ Quick Bite</button>
+        </div>
+        <div class="wizard-nav">
+          <button onclick="prevWizard(2)">← Back</button>
+        </div>
+      </div>
+
+      <div class="wizard-step" id="wStep4">
+        <h4 style="margin-bottom:1rem">Where are you?</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.5rem">
+          <button class="wizard-option" onclick="setLocation('Vancouver')">Vancouver</button>
+          <button class="wizard-option" onclick="setLocation('Surrey')">Surrey</button>
+          <button class="wizard-option" onclick="setLocation('Burnaby')">Burnaby</button>
+          <button class="wizard-option" onclick="setLocation('Port Moody')">Port Moody</button>
+          <button class="wizard-option" onclick="setLocation('any')">Anywhere</button>
+        </div>
+        <div class="wizard-nav">
+          <button onclick="prevWizard(3)">← Back</button>
+        </div>
+      </div>
+
+      <div class="wizard-step" id="wStep5">
+        <div id="wizardResult"></div>
+        <div class="wizard-nav">
+          <button onclick="resetWizard()">🔄 Start Over</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE TAB -->
+  <div id="compare" class="tab-content">
+    <div class="card">
+      <h3>⚖️ Dish & Restaurant Comparison</h3>
+      <p style="color:var(--muted);margin-bottom:1rem">Select two items to compare side-by-side.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+        <div>
+          <label style="color:var(--muted);font-size:.85rem">Item A</label>
+          <select id="compareA" onchange="doItemCompare()" style="width:100%;padding:.5rem;border-radius:6px;background:var(--card);color:var(--text);border:1px solid #333;margin-top:.3rem">
+            <option value="">Select...</option>
+          </select>
+        </div>
+        <div>
+          <label style="color:var(--muted);font-size:.85rem">Item B</label>
+          <select id="compareB" onchange="doItemCompare()" style="width:100%;padding:.5rem;border-radius:6px;background:var(--card);color:var(--text);border:1px solid #333;margin-top:.3rem">
+            <option value="">Select...</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label style="color:var(--muted);font-size:.85rem;margin-right:.5rem">Compare type:</label>
+        <button class="checkbox-option active" onclick="setCompareType('dishes',this)" id="btnCmpDish">Dishes</button>
+        <button class="checkbox-option" onclick="setCompareType('restaurants',this)" id="btnCmpRest">Restaurants</button>
+      </div>
+      <div id="compareResult"></div>
+    </div>
+  </div>
+
+  <!-- IF YOU LIKE TAB -->
+  <div id="ifyoulike" class="tab-content">
+    <div class="card">
+      <h3>🔄 If You Like X, Try Y</h3>
+      <p style="color:var(--muted);margin-bottom:1rem">Tell us a dish you already enjoy and we'll recommend Caribbean alternatives.</p>
+      <div style="margin-bottom:1rem">
+        <label style="color:var(--muted);font-size:.85rem">I like eating:</label>
+        <select id="likeDish" onchange="generateRecommendations()" style="width:100%;padding:.5rem;border-radius:6px;background:var(--card);color:var(--text);border:1px solid #333;margin-top:.3rem">
+          <option value="">Select a dish type...</option>
+          <option value="bbq">BBQ / Smoked meats</option>
+          <option value="curry">Indian curry</option>
+          <option value="fried_chicken">Fried chicken</option>
+          <option value="tacos">Tacos / Mexican</option>
+          <option value="sushi">Sushi / Japanese</option>
+          <option value="pizza">Pizza / Italian</option>
+          <option value="burgers">Burgers</option>
+          <option value="pad_thai">Pad Thai / Thai</option>
+          <option value="kebab">Kebab / Middle Eastern</option>
+          <option value="soul_food">Soul food / Southern</option>
+        </select>
+      </div>
+      <div id="ifyoulikeResult"></div>
+    </div>
+  </div>
+
+  <!-- CUISINES TAB -->
+  <div id="cuisines" class="tab-content">
+    <div id="cuisinesList"></div>
+  </div>
+
+  <!-- DISHES TAB -->
+  <div id="dishes" class="tab-content">
+    <div style="margin-bottom:1rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+      <label style="color:var(--muted);font-size:.9rem">Spice:</label>
+      <select id="dishSpiceFilter" onchange="renderDishes()" style="padding:.4rem .8rem;border-radius:6px;background:var(--card);color:var(--text);border:1px solid #333">
+        <option value="">All</option>
+        <option value="0">0 — No Heat</option>
+        <option value="1">1 — Mild</option>
+        <option value="2">2 — Medium</option>
+        <option value="3">3 — Hot</option>
+        <option value="4">4 — Very Hot</option>
+      </select>
+      <label style="color:var(--muted);font-size:.9rem">Dietary:</label>
+      <select id="dishDietFilter" onchange="renderDishes()" style="padding:.4rem .8rem;border-radius:6px;background:var(--card);color:var(--text);border:1px solid #333">
+        <option value="">All</option>
+        <option value="vegan">Vegan</option>
+        <option value="vegetarian">Vegetarian</option>
+        <option value="gluten_free">Gluten-Free</option>
+      </select>
+    </div>
+    <div id="dishesList"></div>
+  </div>
+
+  <!-- GUIDES TAB -->
+  <div id="guides" class="tab-content">
+    <div class="guide-nav" id="guideNav"></div>
+    <div id="guideContent"></div>
+  </div>
+
+  <!-- FAQ TAB -->
+  <div id="faq" class="tab-content">
+    <div class="card">
+      <h3>❓ Frequently Asked Questions</h3>
+      <div id="faqList"></div>
+    </div>
+    <div class="card">
+      <h3>⚠️ Disclaimers & Boundaries</h3>
+      <div class="warn-box">
+        <strong>Halal Warning:</strong> Jambo Grill (business_003) has DISPUTED halal status. Do not recommend to halal-observant diners without independent certification.
+      </div>
+      <div class="warn-box" style="margin-top:.5rem">
+        <strong>At-Risk Businesses:</strong> Calabash Bistro (business_007) and Lion's Den Cafe (business_009) are publicly at risk of closure. Verify status before recommending.
+      </div>
+      <div class="info-box" style="margin-top:.5rem">
+        <strong>Data Accuracy:</strong> This advisory is reconstructed from web research and conversation history. Always call restaurants to confirm hours, menus, and dietary accommodations. Verification queue: 111 open items.
+      </div>
+      <div class="info-box" style="margin-top:.5rem">
+        <strong>Stable IDs:</strong> Business IDs (business_001–business_035) never change. If a restaurant changes name or address, the ID stays the same. This preserves link integrity across the system.
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <p><a href="../directory/index.html" style="color:var(--accent);text-decoration:none">← Browse the full Directory</a></p>
+  <p style="margin-top:.5rem">Data reconstructed 2026-08-22. 9 cuisines, 17 dishes, 4 guides, 11 decision types.</p>
+</footer>
+
+<script>
+const directory = {"schema_version":"1.0.0","last_updated":"2026-08-22","region":"Metro Vancouver, British Columbia, Canada","total_records":35,"businesses":[{"business_id":"business_001","name":"Di Reggae Cafe","name_variants":["Di Reggae Cafe","Di Reggae Café"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":[],"location":{"address":"13593 King George Blvd","city":"Surrey","province":"BC","postal":"V3T 2V1","country":"Canada","neighborhood":"Whalley"},"contact":{"phone":"(778) 996-2887","website":"https://direggaecafe.ca","email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"monday":"1:00pm - 9:00pm","tuesday":"12:00pm - 9:00pm","wednesday":"12:00pm - 9:00pm","thursday":"12:00pm - 9:00pm","friday":"12:00pm - 11:00pm","saturday":"12:00pm - 11:00pm","sunday":"12:00pm - 7:00pm"},"online_ordering":true,"delivery":["UberEats","DoorDash","SkipTheDishes"],"takeout":true,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["Jerk Chicken","Curry Goat","Jamaican Beef Patty","Jerk Pork","Oxtail"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card","Apple Pay","Contactless"]},"featured_dish_ids":["dish_jerk_chicken","dish_curry_goat","dish_beef_patty"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Authentic Jamaican family-run restaurant. Very active on delivery platforms."},{"business_id":"business_002","name":"Riddim & Spice","name_variants":["Riddim & Spice","Riddim and Spice"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_caribbean"],"location":{"address":"1945 Commercial Dr","city":"Vancouver","province":"BC","postal":"V5N 4A8","country":"Canada","neighborhood":"Commercial Drive"},"contact":{"phone":"(604) 215-9252","website":"https://riddimspice.com","email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"monday":"12:00pm - 7:00pm","tuesday":"12:00pm - 7:00pm","wednesday":"12:00pm - 7:00pm","thursday":"12:00pm - 7:00pm","friday":"12:00pm - 7:00pm","saturday":"12:00pm - 7:00pm","sunday":"12:00pm - 7:00pm"},"online_ordering":true,"delivery":true,"takeout":true,"dine_in":true,"catering":null,"reservations":false},"menu_highlights":["Oxtail","Jerk Chicken","Curry Goat","Jamaican Patties","Roti Wraps","Fried Red Snapper"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$$","family_friendly":true,"outdoor_seating":true,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_oxtail","dish_jerk_chicken","dish_curry_goat"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Owner Andre's restaurant. Unassuming spot on Commercial Drive. No alcohol. Outdoor seating available. Bike parking. Good for groups."},{"business_id":"business_003","name":"Jambo Grill & Paan House","name_variants":["Jambo Grill","Jambo Grill & Paan House","Jambo Grill Tandoor & Paan House"],"cuisine_primary":"cuisine_east_african","cuisine_secondary":["cuisine_indian","cuisine_caribbean"],"location":{"address":"3219 Kingsway","city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":"Collingwood"},"contact":{"phone":"(604) 433-5060","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"monday":"11:00am - 1:00am","tuesday":"11:00am - 1:00am","wednesday":"11:00am - 1:00am","thursday":"11:00am - 1:00am","friday":"11:00am - 1:00am","saturday":"11:00am - 1:00am","sunday":"11:00am - 1:00am"},"online_ordering":null,"delivery":null,"takeout":true,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["BBQ Meat Platter","Masala Steak","Jungle Ribs","Tandoori Chicken","Pili Pili Mogo","Paan"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":"DISPUTED","alcohol":true},"atmosphere":{"price_level":"$$","family_friendly":true,"outdoor_seating":null,"parking":"Lot","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_masala_steak","dish_jungle_ribs"],"verification_status":"VERIFIED_WITH_WARNINGS","verification_date":"2026-08-22","notes":"CRITICAL: Halal status is DISPUTED. Multiple former staff and customers on Zabihah allege mixed halal/non-halal suppliers and use of non-halal sauces (oyster sauce). Owner denies claims. Serves alcohol. Khoja-style East African cooking with Indian influence."},{"business_id":"business_004","name":"Jamaican Mi Juicy","name_variants":["Jamaican Mi Juicy"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":[],"location":{"address":"10355 152 Street","city":"Surrey","province":"BC","postal":null,"country":"Canada","neighborhood":"Guildford"},"contact":{"phone":null,"website":"https://jamaicanmijuicy.ca","email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":null,"online_ordering":true,"delivery":["UberEats","DoorDash"],"takeout":true,"dine_in":true,"catering":true,"reservations":null},"menu_highlights":["Jerk Chicken Meal","Jerk Chicken Caesar Wrap","Jerk Chicken Rice Bowl","Curry Goat","Beef Patties","Natural Smoothies"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Mall Parking","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_jerk_chicken","dish_curry_goat"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Brick-and-mortar location opened Feb 2024 at Guildford Town Centre food court (beside A&W). Originally a food truck/stand. Active at festivals. Won best taste/presentation at Dragon Boat Festival."},{"business_id":"business_005","name":"Royals Jerk Spot Drive Thru","name_variants":["Royals Jerk Spot","Royal's Jerk Spot Drive Thru","Royals Jerk Spot Drive Thru"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_caribbean"],"location":{"address":"13551 105A Ave","city":"Surrey","province":"BC","postal":"V3T 2A9","country":"Canada","neighborhood":"Whalley"},"contact":{"phone":"(604) 498-1233","website":"https://www.royalsjerkspotdrivethru.com","email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"monday":"10:00am - 12:00am","tuesday":"10:00am - 12:00am","wednesday":"10:00am - 12:00am","thursday":"10:00am - 12:00am","friday":"9:00am - 2:00am","saturday":"9:00am - 2:00am","sunday":"9:00am - 12:00am"},"online_ordering":true,"delivery":["UberEats","DoorDash"],"takeout":true,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Jerk Chicken","Jerk Pork","Curry Goat","Oxtail","Fried Chicken"],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Drive-Thru + Lot","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_jerk_chicken","dish_jerk_pork","dish_curry_goat"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Drive-thru format. Open late. Very active on social media (TikTok)."},{"business_id":"business_006","name":"Tommie's Jerk","name_variants":["Tommie's Jerk","Tommies Jerk"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_caribbean","cuisine_african_american"],"location":{"address":"5337 180 St","city":"Surrey","province":"BC","postal":"V3S 4K5","country":"Canada","neighborhood":"Cloverdale"},"contact":{"phone":"(604) 440-0261","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"friday":"12:00pm - 8:00pm","saturday":"12:00pm - 8:00pm"},"online_ordering":true,"delivery":["UberEats","DoorDash","SkipTheDishes"],"takeout":true,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Jerk Chicken Burrito","Jamaican Jerk Nachos","Jerk Chicken Taco","Pineapple Lemonade"],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Lot","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_jerk_chicken"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Food stand behind a church in warehouse parking lot. Limited hours (Fri-Sat only). Also listed at 3033 King George Blvd and 5674 176 St — may have multiple stands or relocated."},{"business_id":"business_007","name":"Calabash Bistro","name_variants":["Calabash Bistro"],"cuisine_primary":"cuisine_caribbean","cuisine_secondary":["cuisine_jamaican","cuisine_guyanese"],"location":{"address":"428 Carrall St","city":"Vancouver","province":"BC","postal":"V6B","country":"Canada","neighborhood":"Gastown / Downtown Eastside"},"contact":{"phone":"(604) 568-5882","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING_AT_RISK","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":true,"catering":true,"reservations":true},"menu_highlights":["Jerk Chicken","Oxtail Stew","Curry Goat","Ackee and Saltfish","Kung Fu Roti","Coconut Dumplings","Calabash Wings"],"dietary":{"vegetarian_options":true,"vegan_options":true,"gluten_free_options":null,"halal":null,"alcohol":true},"atmosphere":{"price_level":"$$","family_friendly":null,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_jerk_chicken","dish_oxtail","dish_ackee_saltfish"],"verification_status":"VERIFIED_WITH_WARNINGS","verification_date":"2026-08-22","notes":"HIGH PRIORITY: Owner Cullin David (from Guyana) has publicly stated the business is at risk of closing due to DTES crime, violence, and liquor licensing issues. Opened 2010. Live music/DJ downstairs. Sister business: Rise Up Marketplace. Featured on 'You Gotta Eat Here'. Uber Eats closed Aug 2025."},{"business_id":"business_008","name":"The Patty Shop","name_variants":["The Patty Shop"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":[],"location":{"address":"4019 MacDonald St","city":"Vancouver","province":"BC","postal":"V6L 2N8","country":"Canada","neighborhood":"Arbutus Ridge"},"contact":{"phone":"(604) 738-2144","website":"https://facebook.com","email":null,"social":{"instagram":null,"facebook":"The Patty Shop"}},"operations":{"status":"OPERATING","hours":{"monday":"Closed","tuesday":"10:30am - 7:00pm","wednesday":"10:30am - 7:00pm","thursday":"10:30am - 7:00pm","friday":"10:30am - 7:00pm","saturday":"10:30am - 7:00pm","sunday":"Closed"},"online_ordering":null,"delivery":null,"takeout":true,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Jamaican Beef Patties","Curry Chicken Patties","Spinach Patties","Chicken Roti","Vegetable Roti"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card","Apple Pay","Contactless"]},"featured_dish_ids":["dish_beef_patty","dish_chicken_patty"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Family-run by Marilyn and Daryl McHardy for 40+ years. Cash-only historically but now accepts cards. Fresh and frozen patties available. Near Trafalgar school."},{"business_id":"business_009","name":"The Lion's Den Cafe","name_variants":["The Lion's Den Cafe","Lions Den Cafe"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_japanese","cuisine_caribbean"],"location":{"address":"651 E 15th Ave","city":"Vancouver","province":"BC","postal":"V5T","country":"Canada","neighborhood":"Mount Pleasant / Fraserhood"},"contact":{"phone":"(604) 873-4555","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING_AT_RISK","hours":{"monday":"Closed","tuesday":"Closed","wednesday":null,"thursday":null,"friday":null,"saturday":null,"sunday":null},"online_ordering":null,"delivery":null,"takeout":true,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["All-Day Breakfast","Jerk Chicken","Oxtail Stew","Curry Goat","Jerk Chicken Teriyaki","Jamaican Patties","Cornbread"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_jerk_chicken","dish_oxtail"],"verification_status":"VERIFIED_WITH_WARNINGS","verification_date":"2026-08-22","notes":"HIGH PRIORITY: Owner Ken Brooks (from Bahamas) suffered a stroke in 2016+. Business future uncertain. Kitchen needs costly upgrade. Fundraising ongoing. Japaribbean fusion (Japanese + Caribbean). Open nearly 20 years. Closed Mon-Tue per Yelp."},{"business_id":"business_010","name":"The Loft Lounge","name_variants":["The Loft Lounge","The Loft"],"cuisine_primary":"cuisine_caribbean","cuisine_secondary":["cuisine_jamaican"],"location":{"address":"1184 Denman St #203","city":"Vancouver","province":"BC","postal":"V6G 2M9","country":"Canada","neighborhood":"West End"},"contact":{"phone":"(604) 602-1000","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["Ackee and Saltfish","Slow Cooked Oxtail","Deep Fried Plantains","Cod Fritters","Jamaican Patties","Rum Cake"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":true},"atmosphere":{"price_level":"$$","family_friendly":null,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_ackee_saltfish","dish_oxtail"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Second floor location at Denman & Davie. Live music Fridays, jazz Sundays. Owner Richie Hussett also owns Di Reggae Cafe. Waterfront views."},{"business_id":"business_011","name":"Rehanah's Roti & Trinidadian","name_variants":["Rehanah's Roti & Trinidadian","Rehanah's Roti and Trinidadian"],"cuisine_primary":"cuisine_trinidadian","cuisine_secondary":["cuisine_caribbean","cuisine_indian"],"location":{"address":"2518 St Johns St","city":"Port Moody","province":"BC","postal":"V3H 2B3","country":"Canada","neighborhood":"Port Moody"},"contact":{"phone":"(604) 936-1969","website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":{"monday":"11:30am - 5:00pm","tuesday":"11:30am - 5:00pm","wednesday":"11:30am - 5:00pm","thursday":"11:30am - 5:00pm","friday":"11:30am - 5:00pm","saturday":"11:30am - 5:00pm","sunday":"Closed"},"online_ordering":null,"delivery":null,"takeout":true,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["Goat Roti","Shrimp Roti","Beef Roti","Chicken Roti","Doubles","Pholourie"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_roti","dish_doubles"],"verification_status":"VERIFIED","verification_date":"2026-08-22","notes":"Authentic Trinidadian. Limited hours. Call ahead recommended. Originally from Trinidad. Very small staff."},{"business_id":"business_012","name":"Baby Dhal Roti Shop","name_variants":["Baby Dhal Roti Shop","Baby Dhal"],"cuisine_primary":"cuisine_trinidadian","cuisine_secondary":["cuisine_caribbean","cuisine_indian"],"location":{"address":"2707 Commercial Drive","city":"Vancouver","province":"BC","postal":"V5N 4C5","country":"Canada","neighborhood":"Commercial Drive"},"contact":{"phone":"(604) 566-7684","website":"https://babydhalroti.com","email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"CLOSED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Goat Curry","Beef Curry","Shrimp Curry","Stewed Chicken","Oxtail","Pholourie","Aloo Pie","Doubles"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":true,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":["dish_roti","dish_doubles","dish_pholourie"],"verification_status":"VERIFIED_CLOSED","verification_date":"2026-08-22","notes":"CLOSED May 2026 after nearly 5 years on Commercial Drive. Local farm meats, fresh ingredients. Closed Tue-Mon per Yelp before closure."},{"business_id":"business_013","name":"Yardie Grabz","name_variants":["Yardie Grabz"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_caribbean"],"location":{"address":null,"city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"OPERATING","hours":null,"online_ordering":null,"delivery":null,"takeout":true,"dine_in":null,"catering":true,"reservations":null},"menu_highlights":["BBQ Jerk Chicken","Baked Mac n Cheese","Spiced Beef Patty on Coco Bread","Coconut Johnny Cake","Braised Oxtail Stew","Chicken and Waffles","Ackee and Saltfish"],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":false},"atmosphere":{"price_level":"$","family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":["dish_jerk_chicken","dish_ackee_saltfish","dish_oxtail"],"verification_status":"PARTIALLY_VERIFIED","verification_date":"2026-08-22","notes":"Ghost kitchen / grab-and-go operation. No fixed address found. Catering available. Limited public information."},{"business_id":"business_014","name":"Kiss Yo Mama Jamaican Soul Food","name_variants":["Kiss Yo Mama Jamaican Soul Food","Kiss Yo Mama"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_soul_food","cuisine_caribbean"],"location":{"address":null,"city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"Listed on Yelp as Caribbean option in Burnaby/Vancouver area. No detailed information recovered. Requires verification."},{"business_id":"business_015","name":"Elbo Jamaican Patties","name_variants":["Elbo Jamaican Patties","Elbo Patties"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":[],"location":{"address":null,"city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Wild Mushroom Patties","Jerk Chicken Patties","Spicy Beef Patties","Garden Chili Patties","Plantain Chips","Rum Cake"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":"$","family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":["dish_beef_patty","dish_chicken_patty"],"verification_status":"PARTIALLY_VERIFIED","verification_date":"2026-08-22","notes":"Available at The Drive Canteen and various retail locations. Fresh or frozen same-day pickup. Vegan/vegetarian options available."},{"business_id":"business_016","name":"MJ's Caribbean Cuisine","name_variants":["MJ's Caribbean Cuisine"],"cuisine_primary":"cuisine_jamaican","cuisine_secondary":["cuisine_caribbean"],"location":{"address":null,"city":"Surrey","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"Vancouver Farmers Markets vendor. Seasonal/rotating schedule. No fixed address."},{"business_id":"business_017","name":"Morgan's Harbour","name_variants":["Morgan's Harbour"],"cuisine_primary":"cuisine_caribbean","cuisine_secondary":[],"location":{"address":null,"city":"Port Coquitlam","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"Vancouver Farmers Markets vendor. Based in Port Coquitlam. Seasonal/rotating schedule."},{"business_id":"business_018","name":"Rise Up Marketplace","name_variants":["Rise Up Marketplace"],"cuisine_primary":"cuisine_caribbean","cuisine_secondary":["cuisine_jamaican"],"location":{"address":null,"city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":["Calabash Patties","Local Goods","Live Music"],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":["dish_beef_patty"],"verification_status":"PARTIALLY_VERIFIED","verification_date":"2026-08-22","notes":"Sister establishment to Calabash Bistro. Sells Calabash patties and locally-made goods. Hosts live music and community events. No fixed address found."},{"business_id":"business_019","name":"Havana Vancouver","name_variants":["Havana Vancouver","Havana"],"cuisine_primary":"cuisine_cuban","cuisine_secondary":["cuisine_caribbean","cuisine_latin_american"],"location":{"address":"1212 Commercial Drive","city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":"Commercial Drive"},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":true,"catering":null,"reservations":null},"menu_highlights":["Twice Fried Plantains","Pacific Snapper Ceviche","Grilled Octopus","Cubano Sandwich","Carnitas Tacos","Calle Ocho Salad"],"dietary":{"vegetarian_options":true,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":true},"atmosphere":{"price_level":"$$","family_friendly":null,"outdoor_seating":null,"parking":"Street","accessibility":null,"payment_methods":["Cash","Card"]},"featured_dish_ids":[],"verification_status":"PARTIALLY_VERIFIED","verification_date":"2026-08-22","notes":"Long-running Commercial Drive establishment. Cuban flavors with West Coast flair. Closed for renovations until Jan 2025 per 2023 article — status unverified for 2026."},{"business_id":"business_020","name":"Trade Winds","name_variants":["Trade Winds"],"cuisine_primary":"cuisine_caribbean","cuisine_secondary":[],"location":{"address":null,"city":"Vancouver","province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{"instagram":null,"facebook":null}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"CRITICAL: Last verified 2019 per original dataset. Must confirm 2026 operating status before any recommendation."},{"business_id":"business_021","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_022","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_023","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_024","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_025","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_026","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_027","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_028","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_029","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_030","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_031","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_032","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_033","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_034","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."},{"business_id":"business_035","name":null,"name_variants":[],"cuisine_primary":null,"cuisine_secondary":[],"location":{"address":null,"city":null,"province":"BC","postal":null,"country":"Canada","neighborhood":null},"contact":{"phone":null,"website":null,"email":null,"social":{}},"operations":{"status":"UNVERIFIED","hours":null,"online_ordering":null,"delivery":null,"takeout":null,"dine_in":null,"catering":null,"reservations":null},"menu_highlights":[],"dietary":{"vegetarian_options":null,"vegan_options":null,"gluten_free_options":null,"halal":null,"alcohol":null},"atmosphere":{"price_level":null,"family_friendly":null,"outdoor_seating":null,"parking":null,"accessibility":null,"payment_methods":null},"featured_dish_ids":[],"verification_status":"UNVERIFIED","verification_date":null,"notes":"ID reserved. Business data not yet recovered."}]};
+const cuisines = {"cuisine_jamaican":{"cuisine_id":"cuisine_jamaican","name":"Jamaican","region":"Jamaica","description":"Bold, aromatic cuisine built on allspice, scotch bonnet peppers, thyme, and slow-cooking techniques. Signature methods include jerk (smoke + spice marinade), curry (Indian-influenced), and stewing.","spice_profile":"Medium to very hot. Scotch bonnet peppers are traditional but heat levels vary by preparation.","key_ingredients":["Allspice (pimento)","Scotch bonnet pepper","Thyme","Ginger","Garlic","Coconut milk","Rice and peas (kidney beans)","Plantain","Yam","Ackee","Saltfish","Callaloo","Coco bread","Festival bread"],"dietary_notes":"Many dishes are naturally gluten-free. Vegetarian options exist (rice and peas, plantains, callaloo) but meat dominates. Vegan options limited but growing.","beginner_friendly":true,"served_at_business_ids":["business_001","business_002","business_004","business_005","business_006","business_007","business_009","business_010","business_013","business_014","business_016"]},"cuisine_trinidadian":{"cuisine_id":"cuisine_trinidadian","name":"Trinidadian","region":"Trinidad and Tobago","description":"Indo-Caribbean fusion featuring roti, doubles, and curries. Heavy Indian influence with Caribbean adaptations. Street food culture is central.","spice_profile":"Medium to hot. Cumin, curry, and pepper sauce are staples. Heat is often adjustable.","key_ingredients":["Cumin","Curry powder","Chadon beni (culantro)","Tamarind","Mango","Chickpeas","Roti","Dhal","Pholourie","Doubles"],"dietary_notes":"Excellent vegetarian options (doubles, pholourie, aloo pie). Many curries can be made vegan. Gluten present in roti.","beginner_friendly":true,"served_at_business_ids":["business_011","business_012","business_015"]},"cuisine_east_african":{"cuisine_id":"cuisine_east_african","name":"East African","region":"East Africa (Uganda, Kenya, Tanzania)","description":"Grilled meats, stews, and Indian-influenced dishes. Khoja-style cooking blends African, Indian, and Arabic traditions.","spice_profile":"Medium. Heavy use of masala, pilipili (chili), and tamarind. Less fiery than Jamaican.","key_ingredients":["Masala","Pili pili","Cassava (mogo)","Naan","Chapati","Goat","Beef","Chicken","Tamarind","Coconut"],"dietary_notes":"Halal claims are DISPUTED at Jambo Grill. Meat-heavy but vegetarian options available.","beginner_friendly":true,"served_at_business_ids":["business_003"]},"cuisine_caribbean":{"cuisine_id":"cuisine_caribbean","name":"Caribbean (General)","region":"Caribbean Islands","description":"Pan-Caribbean cuisine drawing from Jamaican, Trinidadian, Guyanese, Cuban, and other island traditions. Often fusion-focused in Vancouver.","spice_profile":"Variable. Depends on specific island influence.","key_ingredients":["Plantain","Rice and peas","Coconut","Rum","Allspice","Thyme","Scotch bonnet","Curry","Callaloo"],"dietary_notes":"Wide range of options. Many restaurants offer vegetarian and some vegan choices.","beginner_friendly":true,"served_at_business_ids":["business_002","business_007","business_010","business_013","business_017","business_018"]},"cuisine_guyanese":{"cuisine_id":"cuisine_guyanese","name":"Guyanese","region":"Guyana","description":"South American-Caribbean-Indian fusion. Pepperpot, curry, and cook-up rice are staples.","spice_profile":"Medium. Indian curry influence with Caribbean heat.","key_ingredients":["Cassareep","Cassava","Plantain","Curry","Roti","Seven curry","Pepperpot"],"dietary_notes":"Good vegetarian options due to Indian influence.","beginner_friendly":true,"served_at_business_ids":["business_007"]},"cuisine_cuban":{"cuisine_id":"cuisine_cuban","name":"Cuban","region":"Cuba","description":"Spanish-Caribbean fusion with emphasis on pork, rice, beans, and tropical fruits. Less spicy than Jamaican.","spice_profile":"Mild to medium. Sofrito base (garlic, onion, pepper, tomato). Not traditionally fiery.","key_ingredients":["Pork","Black beans","Rice","Plantain","Yuca","Mojo","Sofrito","Rum"],"dietary_notes":"Meat-heavy but rice/bean dishes are vegetarian-friendly. Often gluten-free naturally.","beginner_friendly":true,"served_at_business_ids":["business_019"]},"cuisine_indian_caribbean":{"cuisine_id":"cuisine_indian_caribbean","name":"Indo-Caribbean","region":"Caribbean (Indian diaspora)","description":"Indian cooking techniques adapted to Caribbean ingredients. Curries, roti, and doubles are central.","spice_profile":"Medium to hot. Curry-forward with scotch bonnet heat.","key_ingredients":["Curry","Roti","Chickpeas","Potato","Pumpkin","Okra","Mango","Tamarind"],"dietary_notes":"Excellent vegetarian and vegan options.","beginner_friendly":true,"served_at_business_ids":["business_003","business_011","business_012","business_015"]},"cuisine_japanese_caribbean":{"cuisine_id":"cuisine_japanese_caribbean","name":"Japaribbean","region":"Fusion","description":"Japanese-Caribbean fusion. Rare but present at Lion's Den Cafe.","spice_profile":"Mild to medium. Japanese restraint meets Caribbean spice.","key_ingredients":["Teriyaki","Jerk seasoning","Rice","Beans","Cornbread"],"dietary_notes":"Limited data.","beginner_friendly":true,"served_at_business_ids":["business_009"]},"cuisine_soul_food":{"cuisine_id":"cuisine_soul_food","name":"Soul Food","region":"African American / Southern US","description":"African American Southern cuisine with Caribbean crossover at some establishments.","spice_profile":"Mild to medium. Comfort-food focused.","key_ingredients":["Fried chicken","Mac and cheese","Collard greens","Cornbread","Yams"],"dietary_notes":"Meat-heavy. Vegetarian sides available.","beginner_friendly":true,"served_at_business_ids":["business_014"]}};
+const dishes = {"dish_jerk_chicken":{"dish_id":"dish_jerk_chicken","name":"Jerk Chicken","cuisine_ids":["cuisine_jamaican","cuisine_caribbean"],"description":"Chicken marinated in jerk spice (allspice, scotch bonnet, thyme, ginger, garlic) and slow-grilled over pimento wood or charcoal. The signature dish of Jamaican cuisine.","spice_level":3,"spice_level_notes":"Traditionally hot (scotch bonnet). Many restaurants offer mild/medium/hot options.","dietary_tags":["gluten_free","dairy_free"],"allergens":[],"beginner_guide":"If you've never had jerk chicken, start with a mild preparation. The flavor is smoky, sweet, and spicy all at once. Ask for 'mild' or 'medium' if sensitive to heat. Always served with rice and peas, coleslaw, or festival bread.","served_at_business_ids":["business_001","business_002","business_004","business_005","business_006","business_007","business_009"],"price_range":"$15-$28"},"dish_oxtail":{"dish_id":"dish_oxtail","name":"Oxtail","cuisine_ids":["cuisine_jamaican","cuisine_caribbean"],"description":"Beef tail slow-braised in rich gravy with butter beans, carrots, and spices until fall-off-the-bone tender.","spice_level":2,"spice_level_notes":"Generally mild to medium. The richness of the meat is the star.","dietary_tags":["gluten_free","dairy_free"],"allergens":[],"beginner_guide":"Oxtail is the ultimate Caribbean comfort food. It's rich, fatty, and deeply flavored. If you like braised short ribs, you'll love oxtail. Often the most expensive item on the menu — it's worth it.","served_at_business_ids":["business_001","business_002","business_004","business_005","business_007","business_009","business_010"],"price_range":"$22-$35"},"dish_curry_goat":{"dish_id":"dish_curry_goat","name":"Curry Goat","cuisine_ids":["cuisine_jamaican","cuisine_caribbean","cuisine_indian_caribbean"],"description":"Goat meat slow-cooked in aromatic Caribbean curry with potatoes, thyme, and scotch bonnet.","spice_level":3,"spice_level_notes":"Medium to hot. Curry heat plus scotch bonnet.","dietary_tags":["gluten_free","dairy_free"],"allergens":[],"beginner_guide":"Curry goat is a Jamaican classic. The meat is gamier than beef but tender and flavorful. If you enjoy Indian goat curry, this is the Caribbean cousin. Start with a small portion if unsure.","served_at_business_ids":["business_001","business_002","business_004","business_005","business_007","business_009"],"price_range":"$20-$30"},"dish_beef_patty":{"dish_id":"dish_beef_patty","name":"Jamaican Beef Patty","cuisine_ids":["cuisine_jamaican","cuisine_caribbean"],"description":"Flaky golden pastry filled with seasoned ground beef and Jamaican spices. The ultimate Caribbean street snack.","spice_level":2,"spice_level_notes":"Mild to medium. Some shops offer 'hot' beef.","dietary_tags":[],"allergens":["gluten","dairy"],"beginner_guide":"The perfect entry point into Caribbean food. Portable, affordable, and universally loved. Eat it plain or in 'patty and coco bread' — a soft, sweet bread that wraps the patty. The Patty Shop has been making them for 40+ years.","served_at_business_ids":["business_001","business_002","business_008","business_015"],"price_range":"$3-$6"},"dish_chicken_patty":{"dish_id":"dish_chicken_patty","name":"Jamaican Chicken Patty","cuisine_ids":["cuisine_jamaican","cuisine_caribbean"],"description":"Flaky pastry filled with seasoned ground or shredded chicken and curry spices.","spice_level":2,"spice_level_notes":"Mild to medium. Often curry-flavored.","dietary_tags":[],"allergens":["gluten","dairy"],"beginner_guide":"A milder alternative to beef patty. The curry chicken version is especially popular. Great for kids or spice-wary eaters.","served_at_business_ids":["business_008","business_015"],"price_range":"$3-$6"},"dish_ackee_saltfish":{"dish_id":"dish_ackee_saltfish","name":"Ackee and Saltfish","cuisine_ids":["cuisine_jamaican"],"description":"Jamaica's national dish. Ackee (a tropical fruit with scrambled-egg texture) sautéed with salted cod, peppers, onions, and tomatoes.","spice_level":1,"spice_level_notes":"Mild. The saltfish provides saltiness; ackee is mild and buttery.","dietary_tags":["dairy_free"],"allergens":["fish"],"beginner_guide":"The national dish of Jamaica. Ackee has a delicate, buttery texture similar to scrambled eggs. It's served with fried dumplings, plantain, and breadfruit. A must-try for the adventurous eater. Note: ackee must be properly prepared — only eat at reputable restaurants.","served_at_business_ids":["business_007","business_010","business_013"],"price_range":"$18-$25"},"dish_roti":{"dish_id":"dish_roti","name":"Roti","cuisine_ids":["cuisine_trinidadian","cuisine_indian_caribbean","cuisine_guyanese"],"description":"Soft flatbread (dhal puri or buss up shut) wrapped around curried meat, vegetables, or chickpeas.","spice_level":2,"spice_level_notes":"Medium. Heat depends on curry and pepper sauce added.","dietary_tags":["dairy_free"],"allergens":["gluten"],"beginner_guide":"Caribbean roti is different from Indian roti — it's a meal wrapped in bread. 'Buss up shut' (paratha) is flaky and torn; 'dhal puri' is thin and lentil-stuffed. Start with chicken or goat. Ask for pepper sauce on the side.","served_at_business_ids":["business_007","business_008","business_011","business_012"],"price_range":"$12-$20"},"dish_doubles":{"dish_id":"dish_doubles","name":"Doubles","cuisine_ids":["cuisine_trinidadian"],"description":"Two pieces of fried flatbread (bara) sandwiching curried chickpeas (channa), topped with tamarind, cucumber, and pepper sauce.","spice_level":2,"spice_level_notes":"Medium. Pepper sauce adds heat.","dietary_tags":["vegan","dairy_free"],"allergens":["gluten"],"beginner_guide":"Trinidad's most famous street food. Cheap, filling, and delicious. The chickpea curry is mild and fragrant; the pepper sauce provides the kick. A perfect vegetarian/vegan option. Eat it with your hands.","served_at_business_ids":["business_011","business_012"],"price_range":"$3-$6"},"dish_pholourie":{"dish_id":"dish_pholourie","name":"Pholourie","cuisine_ids":["cuisine_trinidadian","cuisine_indian_caribbean"],"description":"Split pea flour fritters, deep-fried and served with tamarind or mango chutney.","spice_level":1,"spice_level_notes":"Mild. The chutney provides sweetness and tang.","dietary_tags":["vegan","dairy_free","gluten_free"],"allergens":[],"beginner_guide":"Light, fluffy fritters that are perfect for sharing. The split pea batter is seasoned with cumin and turmeric. Dip in tamarind chutney for the full experience. A great appetizer for first-timers.","served_at_business_ids":["business_011","business_012"],"price_range":"$5-$10"},"dish_masala_steak":{"dish_id":"dish_masala_steak","name":"Masala Steak","cuisine_ids":["cuisine_east_african","cuisine_indian_caribbean"],"description":"Tender steak strips cooked in East African masala with onions, peppers, and tomatoes.","spice_level":2,"spice_level_notes":"Medium. Masala-forward with mild heat.","dietary_tags":["gluten_free","dairy_free"],"allergens":[],"beginner_guide":"A signature at Jambo Grill. The masala is aromatic rather than fiery. If you like Indian or Ethiopian flavors, this is a safe, delicious choice. Often served with fries or naan.","served_at_business_ids":["business_003"],"price_range":"$18-$25"},"dish_jungle_ribs":{"dish_id":"dish_jungle_ribs","name":"Jungle Ribs","cuisine_ids":["cuisine_east_african","cuisine_caribbean"],"description":"Tender pork or beef ribs marinated in East African spices and slow-grilled.","spice_level":2,"spice_level_notes":"Medium. Sweet and spicy glaze.","dietary_tags":["gluten_free","dairy_free"],"allergens":[],"beginner_guide":"A Jambo Grill specialty. The ribs are fall-off-the-bone tender with a unique East African spice profile. Less smoky than American BBQ, more aromatic. Highly recommended.","served_at_business_ids":["business_003"],"price_range":"$20-$28"},"dish_jerk_pork":{"dish_id":"dish_jerk_pork","name":"Jerk Pork","cuisine_ids":["cuisine_jamaican","cuisine_caribbean"],"description":"Pork shoulder or belly marinated in jerk spices and slow-smoked until tender.","spice_level":3,"spice_level_notes":"Hot. Pork carries jerk spice very well — often spicier than chicken.","dietary_tags":["gluten_free","dairy_free"],"allergens":[],"beginner_guide":"For the adventurous. Jerk pork is often spicier and more intensely flavored than jerk chicken. The fat renders into the meat, creating incredible depth. Not halal. Start with jerk chicken if unsure.","served_at_business_ids":["business_001","business_005"],"price_range":"$18-$28"},"dish_fried_plantain":{"dish_id":"dish_fried_plantain","name":"Fried Plantain","cuisine_ids":["cuisine_jamaican","cuisine_caribbean","cuisine_trinidadian","cuisine_cuban"],"description":"Ripe plantains sliced and fried until caramelized and sweet.","spice_level":0,"spice_level_notes":"Not spicy. Sweet and starchy.","dietary_tags":["vegan","gluten_free","dairy_free"],"allergens":[],"beginner_guide":"The safest Caribbean dish for anyone. Sweet, starchy, and completely non-spicy. Served as a side with almost every meal. Kids love it. A great way to ease into Caribbean flavors.","served_at_business_ids":["business_002","business_007","business_010"],"price_range":"$4-$8"},"dish_rice_peas":{"dish_id":"dish_rice_peas","name":"Rice and Peas","cuisine_ids":["cuisine_jamaican","cuisine_caribbean"],"description":"Rice cooked with kidney beans (or pigeon peas), coconut milk, thyme, and allspice.","spice_level":0,"spice_level_notes":"Not spicy. Aromatic and savory.","dietary_tags":["vegan","gluten_free","dairy_free"],"allergens":[],"beginner_guide":"The foundation of every Jamaican meal. Fragrant, coconutty rice with beans. It's mild, comforting, and the perfect companion to spicy mains. Vegetarian and vegan by default.","served_at_business_ids":["business_001","business_002","business_004","business_007","business_009"],"price_range":"$4-$8"},"dish_callaloo":{"dish_id":"dish_callaloo","name":"Callaloo","cuisine_ids":["cuisine_jamaican","cuisine_caribbean"],"description":"Leafy green vegetable (amaranth or taro leaves) stewed with coconut milk, onions, and spices.","spice_level":0,"spice_level_notes":"Mild. Like Caribbean spinach.","dietary_tags":["vegan","gluten_free","dairy_free"],"allergens":[],"beginner_guide":"Caribbean greens — similar to spinach but with a richer, earthier flavor. Cooked down with coconut milk until silky. A healthy, mild side that pairs with any main. Great for vegetarians.","served_at_business_ids":["business_007"],"price_range":"$6-$10"},"dish_festival_bread":{"dish_id":"dish_festival_bread","name":"Festival Bread","cuisine_ids":["cuisine_jamaican","cuisine_caribbean"],"description":"Sweet, fried cornmeal dumplings — slightly crispy outside, soft and sweet inside. The perfect companion to jerk chicken or fish.","spice_level":0,"spice_level_notes":"Not spicy. Sweet and starchy.","dietary_tags":["vegetarian"],"allergens":["gluten"],"beginner_guide":"Festival bread is Jamaica's answer to a dinner roll — but fried and slightly sweet. It's the standard side for jerk chicken and escovitch fish. If you like hush puppies or cornbread, you'll love festival. Often served as a pair.","served_at_business_ids":["business_001","business_002","business_004","business_005"],"price_range":"$3-$6"},"dish_escovitch_fish":{"dish_id":"dish_escovitch_fish","name":"Escovitch Fish","cuisine_ids":["cuisine_jamaican"],"description":"Whole fried fish (typically red snapper) topped with a tangy, spicy pickle of vinegar, onions, carrots, and scotch bonnet peppers. Served with festival bread and bammy.","spice_level":2,"spice_level_notes":"Medium. The pickled vegetables carry vinegar heat.","dietary_tags":["gluten_free","dairy_free"],"allergens":["fish"],"beginner_guide":"Escovitch is Jamaica's version of ceviche-meets-fried-fish. The fish is fried whole, then topped with a bright, tangy pickle of vinegar, carrots, onions, and peppers. It's sour, spicy, and deeply satisfying. A Good Friday tradition. If you like ceviche or pickled fish, this is for you.","served_at_business_ids":["business_002","business_007","business_010"],"price_range":"$22-$32"}};
+const guides = {"guide_first_timer":{"guide_id":"guide_first_timer","title":"Your First Caribbean Meal","audience":"First-time Caribbean food eaters","content":"Welcome to Caribbean cuisine! Here's how to approach your first meal:\n\n1. START SAFE: Order jerk chicken (mild), rice and peas, and fried plantain. This trio gives you the full flavor profile without overwhelming heat.\n\n2. UNDERSTAND THE HEAT: Scotch bonnet peppers are traditional and HOT. Most restaurants offer mild/medium/hot. Always ask.\n\n3. TRY A PATTY: Jamaican beef or chicken patties are the perfect snack — flaky pastry, spiced meat, affordable. The Patty Shop (business_008) has made them for 40+ years.\n\n4. KNOW THE SIDES: Rice and peas, coleslaw, festival bread, and plantain are standard. They balance the spice of the main dish.\n\n5. DRINKS MATTER: Ginger beer, Ting (grapefruit soda), sorrel, and pineapple juice are traditional and help with heat.\n\n6. DON'T RUSH: Caribbean food is often slow-cooked. Oxtail and curry goat take hours. The wait is worth it.\n\nRECOMMENDED FIRST RESTAURANTS: Riddim & Spice (business_002) for approachable plates, Di Reggae Cafe (business_001) for authentic family cooking, or The Patty Shop (business_008) for a low-commitment intro.","related_dish_ids":["dish_jerk_chicken","dish_beef_patty","dish_rice_peas","dish_fried_plantain"],"related_business_ids":["business_001","business_002","business_008"]},"guide_spice_levels":{"guide_id":"guide_spice_levels","title":"Understanding Caribbean Spice","audience":"All spice tolerances","content":"Caribbean spice is about flavor, not just heat. Here's the scale:\n\nLEVEL 0 — NO HEAT:\n- Fried plantain, rice and peas, coconut dumplings, callaloo\n- Best for: Children, spice-sensitive eaters, anyone\n\nLEVEL 1 — MILD WARMTH:\n- Ackee and saltfish, oxtail, pholourie\n- Best for: Cautious beginners, those who want flavor without burn\n\nLEVEL 2 — MEDIUM HEAT:\n- Jerk chicken (standard), curry goat, roti, beef patties, masala steak\n- Best for: Most adults, fans of medium salsa or general tso's\n\nLEVEL 3 — HOT:\n- Jerk chicken (traditional), jerk pork, curry goat (extra pepper)\n- Best for: Spice lovers, hot sauce enthusiasts, adventurous eaters\n\nLEVEL 4 — VERY HOT:\n- Homemade pepper sauce, 'extra hot' jerk, scotch bonnet-forward dishes\n- Best for: Heat seekers only\n\nTIP: Ask for sauce on the side. Most Caribbean restaurants are happy to adjust. The flavor is in the marinade — the heat is adjustable.","related_dish_ids":["dish_jerk_chicken","dish_oxtail","dish_curry_goat","dish_pholourie","dish_fried_plantain"],"related_business_ids":[]},"guide_family_dining":{"guide_id":"guide_family_dining","title":"Caribbean Food for Families","audience":"Families with children","content":"Caribbean restaurants can be surprisingly family-friendly. Here's how to navigate:\n\nKID-FRIENDLY DISHES:\n- Fried plantain (sweet, starchy, universally loved)\n- Mild jerk chicken (ask for mild)\n- Chicken patties (handheld, familiar pastry)\n- Rice and peas (mild, filling)\n- Coco bread (soft, slightly sweet bread)\n\nFAMILY-FRIENDLY RESTAURANTS:\n- Riddim & Spice (business_002): Good for kids, outdoor seating, no alcohol\n- Di Reggae Cafe (business_001): Family-run, welcoming atmosphere\n- Jamaican Mi Juicy (business_004): Food court setting, familiar for kids\n- Royals Jerk Spot (business_005): Drive-thru convenience\n\nWHAT TO AVOID WITH KIDS:\n- Extra hot preparations (obviously)\n- Oxtail (bones can be tricky for young children)\n- Late-night spots with bar focus\n\nTIPS:\n- Call ahead to confirm high chairs\n- Ask for mild versions of everything\n- Share dishes — Caribbean portions are often generous\n- Don't skip the patties — they're perfect kid food","related_dish_ids":["dish_fried_plantain","dish_chicken_patty","dish_rice_peas"],"related_business_ids":["business_001","business_002","business_004","business_005"]},"guide_dietary_needs":{"guide_id":"guide_dietary_needs","title":"Dietary Restrictions & Caribbean Food","audience":"People with dietary restrictions","content":"Caribbean cuisine can accommodate most dietary needs with planning:\n\nVEGETARIAN:\nGOOD OPTIONS: Rice and peas, callaloo, vegetable roti, doubles, pholourie, plantain, coconut dumplings, vegetable patties\nRESTAURANTS: Calabash Bistro (business_007) has a dedicated vegetarian platter. Rehanah's Roti (business_011) offers excellent veg roti.\n\nVEGAN:\nGOOD OPTIONS: Rice and peas, callaloo, doubles, pholourie, plantain, vegetable curry (confirm no butter/ghee)\nWATCH OUT FOR: Patties (often contain butter in pastry), roti (some use ghee), oxtail gravy (may contain butter)\n\nGLUTEN-FREE:\nGOOD OPTIONS: Jerk chicken, oxtail, curry goat, rice and peas, plantain, callaloo, most stews\nWATCH OUT FOR: Patties, roti, coco bread, festival bread, fried dumplings\n\nHALAL:\nCRITICAL WARNING: Jambo Grill (business_003) has DISPUTED halal status. Do not recommend for halal-observant diners without owner-provided certification.\nCONFIRMED HALAL: No Metro Vancouver Caribbean restaurants in this directory have independently verified halal certification. Always call ahead.\n\nDAIRY-FREE:\nMost Caribbean dishes are naturally dairy-free. Watch for: butter in rice, cheese in roti, cream in desserts.\n\nNUT ALLERGIES:\nGenerally safe, but always ask about curry powders and marinades (some contain ground nuts).","related_dish_ids":["dish_rice_peas","dish_callaloo","dish_doubles","dish_pholourie","dish_fried_plantain"],"related_business_ids":["business_007","business_011"]}};
+const spiceModel = {"scale":"0-4","0":{"label":"No Heat","description":"No chili heat. Safe for all palates.","examples":["dish_fried_plantain","dish_rice_peas","dish_callaloo"]},"1":{"label":"Mild","description":"Warmth without burn. Flavor-forward.","examples":["dish_ackee_saltfish","dish_oxtail","dish_pholourie"]},"2":{"label":"Medium","description":"Noticeable heat. Most adults comfortable.","examples":["dish_jerk_chicken","dish_curry_goat","dish_roti","dish_beef_patty","dish_masala_steak"]},"3":{"label":"Hot","description":"Significant heat. Spice enthusiasts.","examples":["dish_jerk_chicken","dish_jerk_pork","dish_jungle_ribs"]},"4":{"label":"Very Hot","description":"Intense heat. Experienced only.","examples":[]}};
+const decisionLogic = {"first_time":{"query_type_id":"first_time","name":"First-Time Visitor","description":"User has never eaten Caribbean food before","process_steps":["Acknowledge their courage for trying something new","Recommend the beginner guide: guide_first_timer","Suggest mild spice level (0-1)","Recommend businesses with approachable atmospheres: business_002, business_001, business_008","Suggest dishes: dish_jerk_chicken (mild), dish_beef_patty, dish_rice_peas, dish_fried_plantain","Warn about scotch bonnet heat and advise asking for mild","Suggest drinks: ginger beer, Ting, pineapple juice"],"filter_rules":{"spice_level_max":1,"exclude_at_risk":false,"exclude_closed":true,"family_friendly_preferred":true,"price_preference":"$"}},"spice_preference":{"query_type_id":"spice_preference","name":"Spice Preference","description":"User wants food at a specific heat level","process_steps":["Determine user's spice tolerance (0-4 scale)","Reference guide_spice_levels","Filter dishes by spice_level <= user_max","Recommend businesses that serve those dishes","Advise asking for sauce on side if borderline"],"filter_rules":{"spice_level_max":"USER_INPUT","exclude_at_risk":false,"exclude_closed":true}},"family_dining":{"query_type_id":"family_dining","name":"Family Dining","description":"User is dining with children or family group","process_steps":["Reference guide_family_dining","Prioritize family_friendly=True businesses","Recommend mild dishes (spice_level 0-1)","Suggest shareable items","Warn about bones in oxtail for young children","Recommend drive-thru or food court for convenience"],"filter_rules":{"spice_level_max":1,"family_friendly":true,"exclude_at_risk":false,"exclude_closed":true,"alcohol":"not_required"}},"dietary_needs":{"query_type_id":"dietary_needs","name":"Dietary Needs","description":"User has specific dietary restrictions","process_steps":["Identify restriction: vegetarian, vegan, gluten-free, halal, dairy-free, nut allergy","Reference guide_dietary_needs","CRITICAL: If halal, flag business_003 as DISPUTED — do not recommend without certification","Filter dishes by dietary_tags","Filter businesses by dietary options","Always advise calling ahead to confirm"],"filter_rules":{"dietary_tags":"USER_INPUT","exclude_halal_disputed":true,"exclude_closed":true}},"date_night":{"query_type_id":"date_night","name":"Date Night","description":"User wants a romantic or special occasion meal","process_steps":["Recommend atmospheric venues with live music or unique settings","Prioritize: business_007 (Calabash Bistro — live music, full bar), business_010 (The Loft Lounge — waterfront, jazz)","Suggest shareable appetizers: pholourie, coconut dumplings, plantain","Recommend rum-based cocktails if available","Warn about DTES safety concerns for business_007","Suggest reservations where available"],"filter_rules":{"atmosphere":"upscale_or_unique","alcohol":true,"exclude_closed":true,"exclude_at_risk":false}},"catering":{"query_type_id":"catering","name":"Catering","description":"User needs food for an event or group","process_steps":["Determine group size and event type","Identify businesses with catering=True","Recommend: business_004 (Jamaican Mi Juicy — festival experience), business_007 (Calabash Bistro — established catering), business_013 (Yardie Grabz — ghost kitchen catering)","Suggest buffet-style: jerk chicken, curry goat, rice and peas, plantain, patties","Advise ordering 48+ hours ahead","Confirm dietary needs of group"],"filter_rules":{"catering":true,"exclude_closed":true}},"group_dining":{"query_type_id":"group_dining","name":"Group Dining","description":"Large group (6+ people)","process_steps":["Recommend businesses with group-friendly atmosphere","Prioritize: business_002 (Riddim & Spice — good for groups, outdoor seating), business_007 (Calabash Bistro — large space, live music)","Suggest variety order: multiple proteins, sides, and patties","Advise calling ahead for large groups","Recommend family-style sharing"],"filter_rules":{"group_friendly":true,"exclude_closed":true}},"dish_comparison":{"query_type_id":"dish_comparison","name":"Dish Comparison","description":"User wants to compare two dishes","process_steps":["Retrieve dish records for both items","Compare: spice_level, cuisine_origin, dietary_tags, price_range","Explain key differences in preparation and flavor","Recommend based on user preferences","Suggest where to try each"],"filter_rules":{}},"restaurant_comparison":{"query_type_id":"restaurant_comparison","name":"Restaurant Comparison","description":"User wants to compare two restaurants","process_steps":["Retrieve business records for both","Compare: cuisine, price, atmosphere, location, verification_status","Highlight unique dishes at each","Flag any warnings (at-risk, disputed claims)","Recommend based on user priorities"],"filter_rules":{}},"if_you_like_x":{"query_type_id":"if_you_like_x","name":"If You Like X, Try Y","description":"User likes a specific dish and wants similar recommendations","process_steps":["Identify the dish's cuisine, spice_level, and key flavors","Find dishes with similar profiles","Recommend progression: similar → slightly more adventurous","Suggest businesses that serve the recommended dishes"],"filter_rules":{}},"general_recommendation":{"query_type_id":"general_recommendation","name":"General Recommendation","description":"Open-ended request for Caribbean food recommendations","process_steps":["Ask clarifying questions: location preference, spice tolerance, occasion, dietary needs","If no clarification, default to beginner-friendly recommendations","Recommend 2-3 businesses with variety","Include one 'safe' option and one 'adventurous' option","Always mention verification status"],"filter_rules":{"exclude_closed":true,"verification_status_preference":["VERIFIED","VERIFIED_WITH_WARNINGS","PARTIALLY_VERIFIED"]}}};
+
+function showTab(id, btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function getBiz(bid){return directory.businesses.find(b=>b.business_id===bid)}
+function getBizName(bid){const b=getBiz(bid);return b&&b.name?b.name:bid}
+function getDish(did){return dishes[did]}
+function getCuisine(cid){return cuisines[cid]}
+function bizLink(bid){const b=getBiz(bid);if(!b||!b.name)return'';return`<a class="biz-link" href="../directory/index.html">${b.name}</a>`}
+
+// ===== WIZARD STATE =====
+let wizardState={spice:null,diet:[],occasion:null,location:null};
+
+function setSpice(n){
+  wizardState.spice=n;
+  const labels=['No Heat','Mild','Medium','Hot','Very Hot'];
+  document.getElementById('spiceLabel').textContent=labels[n]+' selected';
+  document.getElementById('wNext1').disabled=false;
+  document.querySelectorAll('.spice-dot').forEach((d,i)=>{d.style.border=i===n?'3px solid #fff':'2px solid #333';d.style.transform=i===n?'scale(1.2)':'scale(1)'});
+}
+function toggleDiet(el,tag){el.classList.toggle('active');if(el.classList.contains('active')){wizardState.diet.push(tag)}else{wizardState.diet=wizardState.diet.filter(x=>x!==tag)}}
+function setOccasion(o){wizardState.occasion=o;nextWizard(4)}
+function setLocation(l){wizardState.location=l;nextWizard(5);runWizardResult()}
+function nextWizard(n){
+  document.querySelectorAll('.wizard-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('wStep'+n).classList.add('active');
+  document.getElementById('wizardBar').style.width=((n-1)/4*100)+'%';
+}
+function prevWizard(n){nextWizard(n)}
+function resetWizard(){wizardState={spice:null,diet:[],occasion:null,location:null};document.querySelectorAll('.checkbox-option').forEach(el=>el.classList.remove('active'));document.querySelectorAll('.spice-dot').forEach(d=>{d.style.border='2px solid #333';d.style.transform='scale(1)'});document.getElementById('spiceLabel').textContent='Select a level';document.getElementById('wNext1').disabled=true;nextWizard(1);document.getElementById('wizardBar').style.width='0%';}
+
+function runWizardResult(){
+  const s=wizardState;
+  const el=document.getElementById('wizardResult');
+  let html='<h4 style="color:var(--accent);margin-bottom:1rem">🎯 Your Personalized Recommendation</h4>';
+
+  // Filter dishes
+  let matchedDishes=Object.values(dishes).filter(d=>d.spice_level<=s.spice);
+  if(s.diet.includes('vegan')) matchedDishes=matchedDishes.filter(d=>d.dietary_tags.includes('vegan'));
+  else if(s.diet.includes('vegetarian')) matchedDishes=matchedDishes.filter(d=>d.dietary_tags.includes('vegetarian')||d.dietary_tags.includes('vegan'));
+  if(s.diet.includes('gluten_free')) matchedDishes=matchedDishes.filter(d=>d.dietary_tags.includes('gluten_free'));
+
+  // Filter businesses
+  let matchedBiz=directory.businesses.filter(b=>b.name && b.operations.status!=='CLOSED' && b.operations.status!=='VERIFIED_CLOSED');
+  if(s.location!=='any' && s.location) matchedBiz=matchedBiz.filter(b=>b.location.city===s.location);
+  if(s.diet.includes('halal')){
+    html+='<div class="warn-box"><strong>⚠️ Halal Request:</strong> No Caribbean restaurant in this directory has independently verified halal certification. Jambo Grill is DISPUTED. Consider vegetarian options as a safer alternative.</div>';
+    matchedBiz=matchedBiz.filter(b=>b.business_id!=='business_003');
+  }
+
+  // Occasion-specific tweaks
+  if(s.occasion==='family'){
+    matchedDishes=matchedDishes.filter(d=>d.spice_level<=1);
+    matchedBiz=matchedBiz.filter(b=>b.atmosphere.family_friendly!==false);
+    html+='<div class="info-box">👨‍👩‍👧‍👦 <strong>Family mode:</strong> Filtering for mild dishes and family-friendly venues. Avoid oxtail for young children (bones).</div>';
+  }
+  if(s.occasion==='date'){
+    matchedBiz=matchedBiz.filter(b=>b.dietary.alcohol===true || b.business_id==='business_010');
+    html+='<div class="info-box">💃 <strong>Date night:</strong> Prioritizing atmospheric venues with bars. The Loft Lounge and Calabash Bistro are top picks.</div>';
+  }
+  if(s.occasion==='quick'){
+    matchedBiz=matchedBiz.filter(b=>b.operations.takeout===true || b.operations.delivery===true);
+    html+='<div class="info-box">⚡ <strong>Quick bite:</strong> Prioritizing takeout and delivery options. Try a patty from The Patty Shop or drive-thru at Royals Jerk Spot.</div>';
+  }
+  if(s.occasion==='first_time'){
+    matchedDishes=matchedDishes.filter(d=>['dish_jerk_chicken','dish_beef_patty','dish_rice_peas','dish_fried_plantain'].includes(d.dish_id));
+    html+='<div class="info-box">🆕 <strong>First timer:</strong> Sticking to the safest, most approachable dishes. Start here and branch out next time!</div>';
+  }
+
+  // Results
+  html+='<div style="margin:1rem 0"><h5 style="color:var(--accent2);margin-bottom:.5rem">Recommended Dishes</h5>';
+  if(matchedDishes.length===0){html+='<p style="color:var(--muted)">No dishes match all your criteria. Try relaxing a filter.</p>'}
+  else{
+    html+=matchedDishes.slice(0,5).map(d=>`
+      <div class="dish-card">
+        <div class="dish-spice spice-${d.spice_level}">${d.spice_level}</div>
+        <div class="dish-info">
+          <h4>${d.name}</h4>
+          <p>${d.description}</p>
+          <div class="dish-tags">
+            ${d.dietary_tags.includes('vegan')?'<span class="tag tag-veg">Vegan</span>':''}
+            ${d.dietary_tags.includes('vegetarian')?'<span class="tag tag-veg">Vegetarian</span>':''}
+            ${d.dietary_tags.includes('gluten_free')?'<span class="tag tag-gf">Gluten-Free</span>':''}
+            <span class="tag">${d.price_range}</span>
+          </div>
+          <div style="margin-top:.3rem;font-size:.8rem">Try at: ${d.served_at_business_ids.map(bizLink).join('')}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+  html+='</div>';
+
+  html+='<div style="margin:1rem 0"><h5 style="color:var(--accent2);margin-bottom:.5rem">Where to Go</h5>';
+  const topBiz=matchedBiz.slice(0,4);
+  if(topBiz.length===0){html+='<p style="color:var(--muted)">No businesses match in your area. Try "Anywhere."</p>'}
+  else{
+    html+=topBiz.map(b=>`
+      <div style="padding:.75rem;background:#1a1a1a;border-radius:8px;margin-bottom:.5rem">
+        <div style="font-weight:600">${bizLink(b.business_id)} <span style="font-size:.75rem;color:var(--muted)">${b.location.city||''}</span></div>
+        <div style="font-size:.85rem;color:#aaa;margin-top:.2rem">${b.menu_highlights.slice(0,3).join(', ')}</div>
+        ${b.notes.includes('CRITICAL')||b.notes.includes('HIGH')?`<div style="font-size:.8rem;color:var(--red);margin-top:.3rem">⚠️ ${b.notes.split('.')[0]}</div>`:''}
+      </div>
+    `).join('');
+  }
+  html+='</div>';
+
+  if(s.diet.includes('halal')){
+    html+='<div class="warn-box">☪️ <strong>Halal diners:</strong> We strongly recommend calling ahead to any restaurant and asking for halal certification documentation. Do not rely on menu claims alone.</div>';
+  }
+
+  el.innerHTML=html;
+}
+
+// ===== COMPARISON =====
+let compareType='dishes';
+function setCompareType(type,btn){
+  compareType=type;
+  document.getElementById('btnCmpDish').classList.toggle('active',type==='dishes');
+  document.getElementById('btnCmpRest').classList.toggle('active',type==='restaurants');
+  populateCompareSelects();
+  doItemCompare();
+}
+function populateCompareSelects(){
+  const selA=document.getElementById('compareA');
+  const selB=document.getElementById('compareB');
+  if(compareType==='dishes'){
+    const opts=Object.values(dishes).map(d=>`<option value="${d.dish_id}">${d.name}</option>`).join('');
+    selA.innerHTML='<option value="">Select dish...</option>'+opts;
+    selB.innerHTML='<option value="">Select dish...</option>'+opts;
+  }else{
+    const opts=directory.businesses.filter(b=>b.name).map(b=>`<option value="${b.business_id}">${b.name}</option>`).join('');
+    selA.innerHTML='<option value="">Select restaurant...</option>'+opts;
+    selB.innerHTML='<option value="">Select restaurant...</option>'+opts;
+  }
+}
+function doItemCompare(){
+  const idA=document.getElementById('compareA').value;
+  const idB=document.getElementById('compareB').value;
+  if(!idA||!idB){document.getElementById('compareResult').innerHTML='';return}
+
+  const el=document.getElementById('compareResult');
+  let html='<table class="compare-table">';
+
+  if(compareType==='dishes'){
+    const a=dishes[idA], b=dishes[idB];
+    html+=`<tr><th>Feature</th><th>${a.name}</th><th>${b.name}</th></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Description</td><td>${a.description}</td><td>${b.description}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Spice Level</td><td><span class="spice-dot spice-${a.spice_level}">${a.spice_level}</span> ${a.spice_level<=1?'Mild':a.spice_level===2?'Medium':a.spice_level===3?'Hot':'Very Hot'}</td><td><span class="spice-dot spice-${b.spice_level}">${b.spice_level}</span> ${b.spice_level<=1?'Mild':b.spice_level===2?'Medium':b.spice_level===3?'Hot':'Very Hot'}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Price</td><td>${a.price_range}</td><td>${b.price_range}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Dietary</td><td>${a.dietary_tags.map(t=>t.replace('_',' ')).join(', ')||'—'}</td><td>${b.dietary_tags.map(t=>t.replace('_',' ')).join(', ')||'—'}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Cuisines</td><td>${a.cuisine_ids.map(id=>getCuisineName(id)).join(', ')}</td><td>${b.cuisine_ids.map(id=>getCuisineName(id)).join(', ')}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Available At</td><td>${a.served_at_business_ids.map(bizLink).join('')}</td><td>${b.served_at_business_ids.map(bizLink).join('')}</td></tr>`;
+  }else{
+    const a=getBiz(idA), b=getBiz(idB);
+    html+=`<tr><th>Feature</th><th>${a.name}</th><th>${b.name}</th></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Status</td><td>${a.operations.status.replace(/_/g,' ')}</td><td>${b.operations.status.replace(/_/g,' ')}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Cuisine</td><td>${[a.cuisine_primary,...a.cuisine_secondary].filter(Boolean).map(id=>getCuisineName(id)).join(', ')}</td><td>${[b.cuisine_primary,...b.cuisine_secondary].filter(Boolean).map(id=>getCuisineName(id)).join(', ')}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Location</td><td>${a.location.address||''}, ${a.location.city||''}</td><td>${b.location.address||''}, ${b.location.city||''}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Price</td><td>${a.atmosphere.price_level||'—'}</td><td>${b.atmosphere.price_level||'—'}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Phone</td><td>${a.contact.phone||'—'}</td><td>${b.contact.phone||'—'}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Dine-In</td><td>${a.operations.dine_in?'✅':'❌'}</td><td>${b.operations.dine_in?'✅':'❌'}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Takeout</td><td>${a.operations.takeout?'✅':'❌'}</td><td>${b.operations.takeout?'✅':'❌'}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Delivery</td><td>${a.operations.delivery?'✅':'❌'}</td><td>${b.operations.delivery?'✅':'❌'}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Vegetarian</td><td>${a.dietary.vegetarian_options===true?'✅':a.dietary.vegetarian_options===false?'❌':'❓'}</td><td>${b.dietary.vegetarian_options===true?'✅':b.dietary.vegetarian_options===false?'❌':'❓'}</td></tr>`;
+    html+=`<tr><td style="color:var(--muted)">Alcohol</td><td>${a.dietary.alcohol===true?'🍺':a.dietary.alcohol===false?'❌':'❓'}</td><td>${b.dietary.alcohol===true?'🍺':b.dietary.alcohol===false?'❌':'❓'}</td></tr>`;
+  }
+  html+='</table>';
+  el.innerHTML=html;
+}
+
+// ===== IF YOU LIKE =====
+const likeMappings={
+  bbq:{dishes:['dish_jerk_chicken','dish_jerk_pork','dish_jungle_ribs'],reason:'Jerk is Caribbean BBQ — smoky, spiced, grilled over wood. The allspice and thyme marinade creates a flavor profile BBQ lovers crave.'},
+  curry:{dishes:['dish_curry_goat','dish_roti','dish_masala_steak'],reason:'Caribbean curry evolved from Indian roots but uses local spices. Curry goat is the signature — slow-braised, aromatic, deeply spiced.'},
+  fried_chicken:{dishes:['dish_jerk_chicken','dish_jerk_pork'],reason:'Jerk chicken is fried/grilled chicken taken to the next level with allspice, thyme, and scotch bonnet. Crispy, juicy, and far more flavorful.'},
+  tacos:{dishes:['dish_doubles','dish_roti'],reason:'Doubles are Trinidad's answer to tacos — handheld, spiced, topped with chutneys. Roti wraps are the Caribbean burrito.'},
+  sushi:{dishes:['dish_ackee_saltfish','dish_escovitch_fish'],reason:'Escovitch fish is whole fried fish topped with pickled vegetables — tangy, fresh, and complex like good sushi. Ackee has a delicate, buttery texture.'},
+  pizza:{dishes:['dish_beef_patty','dish_chicken_patty'],reason:'Jamaican patties are the Caribbean equivalent of savory pastries — flaky crust, spiced filling, perfect handheld food.'},
+  burgers:{dishes:['dish_jerk_chicken','dish_masala_steak'],reason:'For the hearty protein hit you love, try jerk chicken or masala steak. Both are substantial, satisfying, and packed with flavor.'},
+  pad_thai:{dishes:['dish_doubles','dish_pholourie'],reason:'The sweet-sour-spice balance you love in Thai food is mirrored in Trinidadian chutneys. Doubles with tamarind sauce hit the same notes.'},
+  kebab:{dishes:['dish_jerk_chicken','dish_masala_steak','dish_jungle_ribs'],reason:'Grilled marinated meats are universal. Jerk chicken and masala steak are Caribbean kebabs — spice-rubbed, charred, and deeply satisfying.'},
+  soul_food:{dishes:['dish_oxtail','dish_jerk_chicken','dish_rice_peas'],reason:'Caribbean and soul food share African roots. Oxtail is essentially Caribbean braised short ribs. Rice and peas is the Caribbean version of red beans and rice.'},
+};
+
+function generateRecommendations(){
+  const val=document.getElementById('likeDish').value;
+  const el=document.getElementById('ifyoulikeResult');
+  if(!val){el.innerHTML='';return}
+
+  const map=likeMappings[val];
+  let html='<div class="recommendation-box"><h4>🔄 Because you like '+document.getElementById('likeDish').options[document.getElementById('likeDish').selectedIndex].text.split('—')[0].trim()+'...</h4>';
+  html+='<p style="margin-bottom:1rem">'+map.reason+'</p>';
+  html+='<h5 style="color:var(--accent);margin-bottom:.5rem">Try These Caribbean Dishes:</h5>';
+
+  map.dishes.forEach(did=>{
+    const d=dishes[did];
+    if(!d)return;
+    html+=`<div class="dish-card">
+      <div class="dish-spice spice-${d.spice_level}">${d.spice_level}</div>
+      <div class="dish-info">
+        <h4>${d.name}</h4>
+        <p>${d.description}</p>
+        <div style="margin-top:.3rem;font-size:.8rem">Available at: ${d.served_at_business_ids.map(bizLink).join('')}</div>
+      </div>
+    </div>`;
+  });
+
+  html+='<div class="info-box" style="margin-top:1rem">💡 <strong>Pro tip:</strong> Start with the dish that sounds most familiar, then branch out. Caribbean cuisine rewards curiosity.</div>';
+  html+='</div>';
+  el.innerHTML=html;
+}
+
+// ===== SCENARIOS =====
+function runScenario(type){
+  const resp=document.getElementById('advisorResponse');
+  let html='';
+
+  if(type==='first_time'){
+    html+=`<div class="recommendation-box"><h4>🆕 Welcome to Caribbean Food!</h4>`;
+    html+=`<p>Your first Caribbean meal should be <strong>approachable, flavorful, and not too spicy</strong>.</p>`;
+    html+=`<div class="info-box"><strong>Start with:</strong> Mild Jerk Chicken + Rice and Peas + Fried Plantain</div>`;
+    html+=`<p><strong>Where to go:</strong> ${bizLink('business_002')}, ${bizLink('business_001')}, or ${bizLink('business_008')}</p>`;
+    html+=`<div class="warn-box"><strong>⚠️ Spice Warning:</strong> Scotch bonnet peppers are HOT. Always ask for "mild" or "medium."</div>`;
+    html+=`<p><strong>Drinks:</strong> Ginger beer, Ting, or pineapple juice.</p>`;
+    html+=`</div>`;
+  }
+  else if(type==='spice_mild'){
+    html+=`<div class="recommendation-box"><h4>😌 Mild Caribbean Flavors</h4>`;
+    html+=`<ul><li>Fried Plantain — sweet, starchy, zero heat</li><li>Rice and Peas — coconutty, aromatic</li><li>Oxtail — rich, savory comfort</li><li>Ackee and Saltfish — buttery, mild</li><li>Pholourie — light fritters with tamarind</li><li>Festival Bread — sweet, fried dumpling</li></ul>`;
+    html+=`<p><strong>Best spots:</strong> ${bizLink('business_008')}, ${bizLink('business_002')}, ${bizLink('business_007')}</p>`;
+    html+=`</div>`;
+  }
+  else if(type==='spice_hot'){
+    html+=`<div class="recommendation-box"><h4>🔥 For the Heat Seekers</h4>`;
+    html+=`<ul><li>Traditional Jerk Chicken (extra hot)</li><li>Jerk Pork — spicier than chicken</li><li>Curry Goat (extra pepper)</li><li>Homemade Pepper Sauce</li></ul>`;
+    html+=`<p><strong>Best spots:</strong> ${bizLink('business_001')}, ${bizLink('business_005')}</p>`;
+    html+=`<div class="warn-box">⚠️ Jambo Grill (business_003) is NOT recommended for halal-observant diners.</div>`;
+    html+=`</div>`;
+  }
+  else if(type==='family'){
+    html+=`<div class="recommendation-box"><h4>👨‍👩‍👧‍👦 Family-Friendly Caribbean</h4>`;
+    html+=`<p><strong>Kid-approved:</strong> Fried plantain, mild jerk chicken, chicken patties, rice and peas, festival bread</p>`;
+    html+=`<p><strong>Best spots:</strong> ${bizLink('business_002')}, ${bizLink('business_001')}, ${bizLink('business_004')}, ${bizLink('business_005')}</p>`;
+    html+=`<div class="warn-box">⚠️ Avoid oxtail for very young children (bones). Avoid extra-hot preparations.</div>`;
+    html+=`</div>`;
+  }
+  else if(type==='date_night'){
+    html+=`<div class="recommendation-box"><h4>💃 Date Night Caribbean</h4>`;
+    html+=`<p><strong>${bizLink('business_010')}</strong> — Waterfront views, live music, jazz Sundays, full bar.</p>`;
+    html+=`<p><strong>${bizLink('business_007')}</strong> — Live music, DJs, dancing, rum menu. Upscale Caribbean.</p>`;
+    html+=`<div class="warn-box">⚠️ Calabash Bistro is in the Downtown Eastside. Owner described area as a "war zone." Consider daytime visits or takeout.</div>`;
+    html+=`</div>`;
+  }
+  else if(type==='vegetarian'){
+    html+=`<div class="recommendation-box"><h4>🥬 Vegetarian & Vegan Caribbean</h4>`;
+    html+=`<ul><li>Doubles — curried chickpeas (vegan)</li><li>Pholourie — split pea fritters (vegan)</li><li>Vegetable roti</li><li>Rice and peas (vegan)</li><li>Callaloo (vegan)</li><li>Fried plantain (vegan)</li><li>Festival bread (vegetarian)</li></ul>`;
+    html+=`<p><strong>Best spots:</strong> ${bizLink('business_007')}, ${bizLink('business_011')}, ${bizLink('business_008')}</p>`;
+    html+=`<div class="warn-box">⚠️ Watch for: butter in rice, ghee in roti, dairy in pastry. Always ask to confirm vegan preparation.</div>`;
+    html+=`</div>`;
+  }
+  else if(type==='halal'){
+    html+=`<div class="recommendation-box"><h4>☪️ Halal Options</h4>`;
+    html+=`<div class="warn-box" style="font-size:1rem"><strong>⚠️ CRITICAL:</strong> No Caribbean restaurant in this directory has independently verified halal certification.</div>`;
+    html+=`<p><strong>Jambo Grill (business_003)</strong> advertises halal but this is <strong>DISPUTED</strong>. Multiple allegations of mixed suppliers and non-halal sauces.</p>`;
+    html+=`<ul><li>Call any restaurant ahead for certification</li><li>Consider vegetarian/vegan options as safer alternative</li><li>Rehanah's Roti (business_011) may have halal meats — call (604) 936-1969</li></ul>`;
+    html+=`</div>`;
+  }
+  else if(type==='catering'){
+    html+=`<div class="recommendation-box"><h4>🎉 Catering & Events</h4>`;
+    html+=`<p><strong>${bizLink('business_004')}</strong> — Festival experience, Dragon Boat award winner.</p>`;
+    html+=`<p><strong>${bizLink('business_007')}</strong> — Established catering (main revenue stream).</p>`;
+    html+=`<p><strong>${bizLink('business_013')}</strong> — Ghost kitchen catering.</p>`;
+    html+=`<p><strong>Buffet:</strong> Jerk chicken, curry goat, rice and peas, plantain, patties, vegetable roti/doubles.</p>`;
+    html+=`<div class="info-box">💡 Order 48+ hours ahead. Calculate ~1.5 patties per person.</div>`;
+    html+=`</div>`;
+  }
+
+  resp.innerHTML=html;
+  resp.scrollIntoView({behavior:'smooth'});
+}
+
+// ===== RENDERERS =====
+function renderCuisines(){
+  document.getElementById('cuisinesList').innerHTML=Object.values(cuisines).map(c=>`
+    <div class="card">
+      <h3>${c.name}</h3>
+      <p style="color:var(--muted);margin-bottom:.5rem">${c.region}</p>
+      <p>${c.description}</p>
+      <div style="margin:.5rem 0"><strong>Spice:</strong> ${c.spice_profile}</div>
+      <div style="margin:.5rem 0"><strong>Key ingredients:</strong> ${c.key_ingredients.join(', ')}</div>
+      <div style="margin:.5rem 0"><strong>Dietary notes:</strong> ${c.dietary_notes}</div>
+      <div style="margin-top:.75rem">Served at: ${c.served_at_business_ids.map(bizLink).join('')}</div>
+    </div>
+  `).join('');
+}
+
+function renderDishes(){
+  const spiceFilter=document.getElementById('dishSpiceFilter').value;
+  const dietFilter=document.getElementById('dishDietFilter').value;
+  let list=Object.values(dishes);
+  if(spiceFilter!=='') list=list.filter(d=>d.spice_level===parseInt(spiceFilter));
+  if(dietFilter!=='') list=list.filter(d=>d.dietary_tags.includes(dietFilter));
+
+  document.getElementById('dishesList').innerHTML=list.map(d=>{
+    const spiceLabels=['No Heat','Mild','Medium','Hot','Very Hot'];
+    return `
+    <div class="dish-card">
+      <div class="dish-spice spice-${d.spice_level}">${d.spice_level}</div>
+      <div class="dish-info">
+        <h4>${d.name}</h4>
+        <p>${d.description}</p>
+        <div class="dish-tags">
+          <span class="tag">${spiceLabels[d.spice_level]}</span>
+          ${d.dietary_tags.includes('vegan')?'<span class="tag tag-veg">Vegan</span>':''}
+          ${d.dietary_tags.includes('vegetarian')?'<span class="tag tag-veg">Vegetarian</span>':''}
+          ${d.dietary_tags.includes('gluten_free')?'<span class="tag tag-gf">Gluten-Free</span>':''}
+          <span class="tag">${d.price_range}</span>
+        </div>
+        <div style="margin-top:.4rem;font-size:.8rem">Available at: ${d.served_at_business_ids.map(bizLink).join('')}</div>
+      </div>
+    </div>
+  `}).join('');
+}
+
+function renderGuides(){
+  const nav=document.getElementById('guideNav');
+  const content=document.getElementById('guideContent');
+  const guideList=Object.values(guides);
+
+  nav.innerHTML=guideList.map((g,i)=>`<button class="guide-btn ${i===0?'active':''}" onclick="showGuide('${g.guide_id}',this)">${g.title}</button>`).join('');
+
+  window.showGuide=function(gid,btn){
+    document.querySelectorAll('.guide-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const g=guides[gid];
+    content.innerHTML=`<div class="card"><h3>${g.title}</h3><p style="color:var(--muted);margin-bottom:1rem">For: ${g.audience}</p><div style="white-space:pre-wrap;color:#ccc;line-height:1.7">${g.content}</div><div style="margin-top:1rem">Related restaurants: ${g.related_business_ids.map(bizLink).join('')}</div></div>`;
+  };
+
+  showGuide(guideList[0].guide_id, nav.querySelector('.guide-btn'));
+}
+
+function renderFAQ(){
+  const faqs=[
+    {q:"Is Caribbean food always spicy?",a:"No. While scotch bonnet peppers are traditional, most restaurants offer mild, medium, and hot options. Dishes like fried plantain, rice and peas, oxtail, and festival bread are not spicy at all."},
+    {q:"What's the difference between Jamaican and Trinidadian food?",a:"Jamaican cuisine is built on jerk (smoke + allspice), curry goat, and patties. Trinidadian cuisine is Indo-Caribbean fusion with roti, doubles, and pholourie. Jamaican is generally spicier; Trinidadian has better vegetarian options."},
+    {q:"Can I find halal Caribbean food in Vancouver?",a:"This is complicated. Jambo Grill advertises halal but the claim is DISPUTED by former staff. No other restaurant in our directory has verified halal certification. We recommend calling ahead or choosing vegetarian options."},
+    {q:"What's a good dish for someone who's never had Caribbean food?",a:"Start with a mild jerk chicken, rice and peas, and fried plantain. Or try a beef patty from The Patty Shop — they've been making them for 40+ years and it's the perfect low-commitment introduction."},
+    {q:"Are there vegan options?",a:"Yes. Many Caribbean dishes are naturally vegan: doubles, pholourie, rice and peas, callaloo, and fried plantain. Calabash Bistro and Rehanah's Roti both offer excellent vegan-friendly options."},
+    {q:"What's the spice scale used here?",a:"0 = No Heat (plantain, rice and peas), 1 = Mild (oxtail, ackee), 2 = Medium (jerk chicken standard, roti), 3 = Hot (traditional jerk, curry goat extra pepper), 4 = Very Hot (homemade pepper sauce)."},
+    {q:"Why is Calabash Bistro flagged as at-risk?",a:"The owner has publicly stated the business is struggling due to crime, violence, and drug use in the Downtown Eastside. They have shifted focus to catering. Always call ahead before visiting."},
+    {q:"What's the best Caribbean restaurant for a date?",a:"The Loft Lounge on Denman Street offers waterfront views, live music, and a full bar. For something more casual but still special, Riddim & Spice on Commercial Drive has outdoor seating and a welcoming atmosphere."},
+    {q:"Can I order Caribbean food for delivery?",a:"Yes. Di Reggae Cafe, Jamaican Mi Juicy, Royals Jerk Spot, and Tommie's Jerk are all on Uber Eats, DoorDash, or SkipTheDishes. Check each restaurant's listing for availability."},
+    {q:"What does 'stable ID' mean?",a:"Each business has a permanent ID (business_001, business_002, etc.) that never changes. If a restaurant changes its name, moves, or updates details, the ID stays the same. This ensures links and recommendations never break."},
+  ];
+
+  document.getElementById('faqList').innerHTML=faqs.map((f,i)=>`
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(${i})">
+        <span>${f.q}</span>
+        <span class="faq-icon" id="faqIcon${i}">▼</span>
+      </div>
+      <div class="faq-a" id="faqA${i}">${f.a}</div>
+    </div>
+  `).join('');
+}
+window.toggleFAQ=function(i){
+  const a=document.getElementById('faqA'+i);
+  const icon=document.getElementById('faqIcon'+i);
+  a.classList.toggle('active');
+  icon.classList.toggle('open');
+};
+
+// Init
+renderCuisines();
+renderDishes();
+renderGuides();
+renderFAQ();
+populateCompareSelects();
+</script>
+</body>
+</html>

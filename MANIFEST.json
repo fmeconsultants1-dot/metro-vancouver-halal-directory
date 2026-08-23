@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Riddim & Spice — Metro Vancouver Caribbean Food Directory + Advisory",
+  "last_updated": "2026-08-22",
+  "files": {
+    "metro_vancouver_directory.json": {
+      "role": "Authoritative Directory",
+      "description": "35 business records with stable IDs",
+      "source_of_truth": true,
+      "record_count": 35
+    },
+    "metro_vancouver_advisory_kb.json": {
+      "role": "Advisory Knowledge Base",
+      "description": "9 cuisines, 17 dishes, 4 beginner guides, spice model",
+      "source_of_truth": true
+    },
+    "metro_vancouver_decision_logic.json": {
+      "role": "Decision Logic",
+      "description": "11 query types with process steps and filter rules",
+      "source_of_truth": true
+    },
+    "metro_vancouver_source_registry.json": {
+      "role": "Source Registry",
+      "description": "137 entries proving every claim",
+      "source_of_truth": true
+    },
+    "metro_vancouver_verification_queue.json": {
+      "role": "Verification Queue",
+      "description": "111 actionable work items",
+      "source_of_truth": true
+    },
+    "metro_vancouver_research_gaps.json": {
+      "role": "Research Gap Report",
+      "description": "10 documented deficiencies",
+      "source_of_truth": true
+    },
+    "metro_vancouver_directory_human_readable.md": {
+      "role": "Human-readable summary",
+      "description": "Markdown view of directory",
+      "source_of_truth": false
+    },
+    "MANIFEST.json": {
+      "role": "Machine-readable manifest",
+      "description": "This file",
+      "source_of_truth": true
+    },
+    "MANIFEST.md": {
+      "role": "Human-readable manifest",
+      "description": "This file in Markdown",
+      "source_of_truth": false
+    }
+  },
+  "id_system": {
+    "rule": "Stable IDs never change",
+    "business_ids": "business_001 through business_035",
+    "cuisine_ids": "cuisine_{cuisine_name}",
+    "dish_ids": "dish_{dish_name}",
+    "guide_ids": "guide_{topic}",
+    "example": "If 'Di Reggae Cafe' changes name to 'Di Reggae Café & Grill', business_id stays business_001"
+  },
+  "technical_rules": {
+    "dietary_inference": "Never infer dietary information. Only mark verified.",
+    "ownership_claims": "Do not repeat unverified ownership claims without source.",
+    "closed_business_handling": "Keep closed businesses in directory with CLOSED status. Do not reuse IDs.",
+    "halal_disputed": "business_003 (Jambo Grill) must never be recommended as halal without independent certification."
+  },
+  "workflow_status": {
+    "Directory Research": "STARTED / PARTIAL (20 of 35 records populated)",
+    "Advisory KB": "COMPLETE",
+    "Decision Logic": "COMPLETE",
+    "Source Registry": "COMPLETE (137 entries)",
+    "Verification Queue": "ACTIVE (111 open items)",
+    "Research Gaps": "DOCUMENTED"
+  }
+}

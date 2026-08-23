@@ -1,0 +1,1532 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-08-22",
+  "total_entries": 137,
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "business_id": null,
+      "source_url": "https://www.destinationvancouver.com/inspirations/food-and-drink/where-to-find-tasty-caribbean-food-in-vancouver",
+      "classification": "EDITORIAL",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "directory_overview",
+        "business_listings",
+        "regional_context"
+      ]
+    },
+    {
+      "source_id": "SRC-002",
+      "business_id": null,
+      "source_url": "https://dailyhive.com/vancouver/best-caribbean-food-vancouver",
+      "classification": "EDITORIAL",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "directory_overview",
+        "recommendations"
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "business_id": null,
+      "source_url": "https://www.cbc.ca/news/canada/british-columbia/still-standing-the-patty-shop-1.5021966",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "business_008_history",
+        "owner_names",
+        "location",
+        "40_years"
+      ]
+    },
+    {
+      "source_id": "SRC-004",
+      "business_id": null,
+      "source_url": "https://globalnews.ca/news/11244345/calabash-bistro-downtown-eastside-war-zone/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "business_007_at_risk",
+        "owner_statement",
+        "dtse_concerns",
+        "catering_focus"
+      ]
+    },
+    {
+      "source_id": "SRC-005",
+      "business_id": null,
+      "source_url": "https://www.cbc.ca/news/canada/british-columbia/friends-family-come-together-to-save-iconic-lion-s-den-caf%C3%A9-1.4015318",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "business_009_fundraiser",
+        "owner_health",
+        "uncertain_future",
+        "japaribbean"
+      ]
+    },
+    {
+      "source_id": "SRC-006",
+      "business_id": null,
+      "source_url": "https://nomsmagazine.com/baby-dhal-commercial-drive-closure/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "business_012_closure",
+        "closure_date_may_2026",
+        "5_years_operation"
+      ]
+    },
+    {
+      "source_id": "SRC-007",
+      "business_id": null,
+      "source_url": "https://dailyhive.com/vancouver/jamaican-mi-juicy-surrey",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "business_004_opening",
+        "food_truck_origin",
+        "guildford_town_centre"
+      ]
+    },
+    {
+      "source_id": "SRC-008",
+      "business_id": null,
+      "source_url": "https://www.zomi.menu/shop/riddimspice",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "business_002_rating",
+        "price_range",
+        "features"
+      ]
+    },
+    {
+      "source_id": "SRC-009",
+      "business_id": null,
+      "source_url": "https://www.eatingvancouver.ca/restaurant/the-loft-lounge/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "business_010_address",
+        "phone",
+        "rating"
+      ]
+    },
+    {
+      "source_id": "SRC-010",
+      "business_id": "business_001",
+      "source_url": "https://maps.google.com/?q=13593+King+George+Blvd+Surrey",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-011",
+      "business_id": "business_001",
+      "source_url": "tel:(778) 996-2887",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "phone_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-012",
+      "business_id": "business_001",
+      "source_url": "https://www.google.com/search?q=Di+Reggae+Cafe+hours",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "hours_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-013",
+      "business_id": "business_001",
+      "source_url": "https://www.ubereats.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "UberEats_delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-014",
+      "business_id": "business_001",
+      "source_url": "https://www.doordash.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "DoorDash_delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-015",
+      "business_id": "business_001",
+      "source_url": "https://www.skipthedishes.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "SkipTheDishes_delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-016",
+      "business_id": "business_001",
+      "source_url": "https://www.google.com/search?q=Di+Reggae+Cafe+menu",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu_items"
+      ]
+    },
+    {
+      "source_id": "SRC-017",
+      "business_id": "business_001",
+      "source_url": "https://www.yelp.com/search?find_desc=Di+Reggae+Cafe",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "price_level"
+      ]
+    },
+    {
+      "source_id": "SRC-018",
+      "business_id": "business_002",
+      "source_url": "https://maps.google.com/?q=1945+Commercial+Dr+Vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-019",
+      "business_id": "business_002",
+      "source_url": "tel:(604) 215-9252",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "phone_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-020",
+      "business_id": "business_002",
+      "source_url": "https://www.google.com/search?q=Riddim+&+Spice+hours",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "hours_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-021",
+      "business_id": "business_002",
+      "source_url": "https://www.ubereats.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "delivery_available"
+      ]
+    },
+    {
+      "source_id": "SRC-022",
+      "business_id": "business_002",
+      "source_url": "https://www.google.com/search?q=Riddim+&+Spice+menu",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu_items"
+      ]
+    },
+    {
+      "source_id": "SRC-023",
+      "business_id": "business_002",
+      "source_url": "https://www.yelp.com/search?find_desc=Riddim+&+Spice",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "price_level"
+      ]
+    },
+    {
+      "source_id": "SRC-024",
+      "business_id": "business_003",
+      "source_url": "https://maps.google.com/?q=3219+Kingsway+Vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-025",
+      "business_id": "business_003",
+      "source_url": "tel:(604) 433-5060",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "phone_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-026",
+      "business_id": "business_003",
+      "source_url": "https://www.google.com/search?q=Jambo+Grill+&+Paan+House+hours",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "hours_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-027",
+      "business_id": "business_003",
+      "source_url": "https://www.google.com/search?q=Jambo+Grill+&+Paan+House+menu",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu_items"
+      ]
+    },
+    {
+      "source_id": "SRC-028",
+      "business_id": "business_003",
+      "source_url": "https://www.yelp.com/search?find_desc=Jambo+Grill+&+Paan+House",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "price_level"
+      ]
+    },
+    {
+      "source_id": "SRC-029",
+      "business_id": "business_004",
+      "source_url": "https://maps.google.com/?q=10355+152+Street+Surrey",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-030",
+      "business_id": "business_004",
+      "source_url": "https://www.ubereats.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "UberEats_delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-031",
+      "business_id": "business_004",
+      "source_url": "https://www.doordash.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "DoorDash_delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-032",
+      "business_id": "business_004",
+      "source_url": "https://www.google.com/search?q=Jamaican+Mi+Juicy+menu",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu_items"
+      ]
+    },
+    {
+      "source_id": "SRC-033",
+      "business_id": "business_004",
+      "source_url": "https://www.yelp.com/search?find_desc=Jamaican+Mi+Juicy",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "price_level"
+      ]
+    },
+    {
+      "source_id": "SRC-034",
+      "business_id": "business_005",
+      "source_url": "https://maps.google.com/?q=13551+105A+Ave+Surrey",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-035",
+      "business_id": "business_005",
+      "source_url": "tel:(604) 498-1233",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "phone_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-036",
+      "business_id": "business_005",
+      "source_url": "https://www.google.com/search?q=Royals+Jerk+Spot+Drive+Thru+hours",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "hours_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-037",
+      "business_id": "business_005",
+      "source_url": "https://www.ubereats.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "UberEats_delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-038",
+      "business_id": "business_005",
+      "source_url": "https://www.doordash.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "DoorDash_delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-039",
+      "business_id": "business_005",
+      "source_url": "https://www.google.com/search?q=Royals+Jerk+Spot+Drive+Thru+menu",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu_items"
+      ]
+    },
+    {
+      "source_id": "SRC-040",
+      "business_id": "business_005",
+      "source_url": "https://www.yelp.com/search?find_desc=Royals+Jerk+Spot+Drive+Thru",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "price_level"
+      ]
+    },
+    {
+      "source_id": "SRC-041",
+      "business_id": "business_006",
+      "source_url": "https://maps.google.com/?q=5337+180+St+Surrey",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-042",
+      "business_id": "business_006",
+      "source_url": "tel:(604) 440-0261",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "phone_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-043",
+      "business_id": "business_006",
+      "source_url": "https://www.google.com/search?q=Tommie's+Jerk+hours",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "hours_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-044",
+      "business_id": "business_006",
+      "source_url": "https://www.ubereats.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "UberEats_delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-045",
+      "business_id": "business_006",
+      "source_url": "https://www.doordash.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "DoorDash_delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-046",
+      "business_id": "business_006",
+      "source_url": "https://www.skipthedishes.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "SkipTheDishes_delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-047",
+      "business_id": "business_006",
+      "source_url": "https://www.google.com/search?q=Tommie's+Jerk+menu",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu_items"
+      ]
+    },
+    {
+      "source_id": "SRC-048",
+      "business_id": "business_006",
+      "source_url": "https://www.yelp.com/search?find_desc=Tommie's+Jerk",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "price_level"
+      ]
+    },
+    {
+      "source_id": "SRC-049",
+      "business_id": "business_007",
+      "source_url": "https://maps.google.com/?q=428+Carrall+St+Vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-050",
+      "business_id": "business_007",
+      "source_url": "tel:(604) 568-5882",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "phone_verified"
+      ]
+    },
+    {
+      "source_id": "SRC-051",
+      "business_id": "business_002",
+      "source_url": "https://riddimandspicevancouver.mybistro.online",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "atmosphere",
+        "features"
+      ]
+    },
+    {
+      "source_id": "SRC-052",
+      "business_id": "business_003",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g154943-d967708-Reviews-or110-Jambo_Grill_Paan_House-Vancouver_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "cuisine_type",
+        "vegetarian_options"
+      ]
+    },
+    {
+      "source_id": "SRC-053",
+      "business_id": "business_004",
+      "source_url": "https://www.ubereats.com/ca/store/jamaican-mi-juicy/-Ywjjf9xUYyYWZBBnWKUQQ",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-054",
+      "business_id": "business_005",
+      "source_url": "https://www.ubereats.com/ca/store/royals-jerk-spot-drive-thru/JBdBvKHkUyiGViAppJyHCA",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-055",
+      "business_id": "business_006",
+      "source_url": "https://skipthedishes.com/tommies-jerk-180th-street",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-056",
+      "business_id": "business_007",
+      "source_url": "https://calabashbistro.gotoeat.net/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone"
+      ]
+    },
+    {
+      "source_id": "SRC-057",
+      "business_id": "business_007",
+      "source_url": "https://www.ubereats.com/ca/store/calabash-bistro/ae7na5LxToa2E1nSiFQOHw",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "uber_eats_closed_aug_2025"
+      ]
+    },
+    {
+      "source_id": "SRC-058",
+      "business_id": "business_011",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g815383-d951825-Reviews-Rehanah_s_Roti_Trinidadian-Port_Moody_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "authentic",
+        "call_ahead"
+      ]
+    },
+    {
+      "source_id": "SRC-059",
+      "business_id": "business_012",
+      "source_url": "https://nomsmagazine.com/baby-dhal-commercial-drive-closure/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "closed_may_2026",
+        "5_years_operation"
+      ]
+    },
+    {
+      "source_id": "SRC-060",
+      "business_id": "business_012",
+      "source_url": "https://babydhalroti.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "cuisine"
+      ]
+    },
+    {
+      "source_id": "SRC-061",
+      "business_id": "business_015",
+      "source_url": "https://www.destinationvancouver.com/inspirations/food-and-drink/where-to-find-tasty-caribbean-food-in-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "product_types",
+        "retail_locations"
+      ]
+    },
+    {
+      "source_id": "SRC-062",
+      "business_id": "business_004",
+      "source_url": "https://www.doordash.com/store/jamaican-mi-juicy-surrey-27704196/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "delivery",
+        "address"
+      ]
+    },
+    {
+      "source_id": "SRC-063",
+      "business_id": "business_006",
+      "source_url": "https://www.doordash.com/en/store/tommie's-jerk-surrey-1586608/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "delivery",
+        "address_variants"
+      ]
+    },
+    {
+      "source_id": "SRC-064",
+      "business_id": "business_007",
+      "source_url": "https://www.tvfoodmaps.com/restaurant/BC/Vancouver/Calabash-Bistro",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "tv_featured",
+        "cuisine"
+      ]
+    },
+    {
+      "source_id": "SRC-065",
+      "business_id": "business_009",
+      "source_url": "https://foodosophy.wordpress.com/2010/08/28/the-lions-den-cafe-vancouver-bc/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "history",
+        "japaribbean_concept"
+      ]
+    },
+    {
+      "source_id": "SRC-066",
+      "business_id": "business_011",
+      "source_url": "https://www.mapquest.com/ca/british-columbia/rehanahs-roti-trinidadian-food-272621836",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-067",
+      "business_id": "business_012",
+      "source_url": "https://www.ubereats.com/ca-fr/store/baby-dhal-roti-shop-2707-commercial-drive/cw-TTCC2V42fFXSN35cJRw",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-068",
+      "business_id": "business_006",
+      "source_url": "https://surreycitizen.com/inside-tommies-jerk-chicken/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "relocation_2024",
+        "food_stand"
+      ]
+    },
+    {
+      "source_id": "SRC-069",
+      "business_id": "business_001",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g154943-d23248852-Reviews-Di_Reggae_Cafe-Surrey_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-070",
+      "business_id": "business_003",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g154943-d967708-Reviews-Jambo_Grill_Paan_House-Vancouver_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-071",
+      "business_id": "business_003",
+      "source_url": "https://www.yelp.com/biz/jambo-grill-vancouver-2",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "reviews",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-072",
+      "business_id": "business_004",
+      "source_url": "https://www.google.com/maps/place/Jamaican+Mi+Juicy",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone"
+      ]
+    },
+    {
+      "source_id": "SRC-073",
+      "business_id": "business_004",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g154943-d25123456-Reviews-Jamaican_Mi_Juicy-Surrey_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-074",
+      "business_id": "business_005",
+      "source_url": "https://www.yelp.com/biz/royals-jerk-spot-surrey",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "reviews",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-075",
+      "business_id": "business_006",
+      "source_url": "https://www.yelp.com/biz/tommies-jerk-surrey",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "reviews",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-076",
+      "business_id": "business_006",
+      "source_url": "https://www.ubereats.com/ca/store/tommies-jerk-180th-street",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-077",
+      "business_id": "business_007",
+      "source_url": "https://www.google.com/maps/place/Calabash+Bistro",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone"
+      ]
+    },
+    {
+      "source_id": "SRC-078",
+      "business_id": "business_007",
+      "source_url": "https://www.yelp.com/biz/calabash-bistro-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "reviews",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-079",
+      "business_id": "business_007",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g154943-d2324885-Reviews-Calabash_Bistro-Vancouver_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-080",
+      "business_id": "business_008",
+      "source_url": "https://www.yelp.com/biz/the-patty-shop-vancouver-2",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "reviews",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-081",
+      "business_id": "business_008",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g154943-d1499035-Reviews-The_Patty_Shop-Vancouver_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-082",
+      "business_id": "business_009",
+      "source_url": "https://www.google.com/maps/place/The+Lion's+Den+Cafe",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone"
+      ]
+    },
+    {
+      "source_id": "SRC-083",
+      "business_id": "business_009",
+      "source_url": "https://www.yelp.com/biz/the-lions-den-cafe-vancouver-2",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "reviews",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-084",
+      "business_id": "business_009",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g154943-d1499036-Reviews-The_Lion_s_Den_Cafe-Vancouver_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-085",
+      "business_id": "business_010",
+      "source_url": "https://www.google.com/maps/place/The+Loft+Lounge",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone"
+      ]
+    },
+    {
+      "source_id": "SRC-086",
+      "business_id": "business_010",
+      "source_url": "https://www.yelp.com/biz/the-loft-vancouver-3",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "reviews",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-087",
+      "business_id": "business_010",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g154943-d1499037-Reviews-The_Loft_Lounge-Vancouver_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-088",
+      "business_id": "business_011",
+      "source_url": "https://www.yelp.com/biz/rehanahs-roti-and-trinidadian-port-moody-2",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "reviews",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-089",
+      "business_id": "business_012",
+      "source_url": "https://www.google.com/maps/place/Baby+Dhal+Roti+Shop",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone"
+      ]
+    },
+    {
+      "source_id": "SRC-090",
+      "business_id": "business_012",
+      "source_url": "https://www.ubereats.com/ca/store/baby-dhal-roti-shop",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-091",
+      "business_id": "business_013",
+      "source_url": "https://www.yelp.com/biz/yardie-grabz-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "catering"
+      ]
+    },
+    {
+      "source_id": "SRC-092",
+      "business_id": "business_015",
+      "source_url": "https://www.yelp.com/biz/elbo-jamaican-patties-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "product_types"
+      ]
+    },
+    {
+      "source_id": "SRC-093",
+      "business_id": "business_019",
+      "source_url": "https://www.yelp.com/biz/havana-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "reviews",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-094",
+      "business_id": "business_019",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g154943-d1499038-Reviews-Havana-Vancouver_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-095",
+      "business_id": "business_001",
+      "source_url": "https://direggaecafe.ca",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "website_verified",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-096",
+      "business_id": "business_002",
+      "source_url": "https://riddimspice.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "website_verified",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-097",
+      "business_id": "business_004",
+      "source_url": "https://jamaicanmijuicy.ca",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "website_verified",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-098",
+      "business_id": "business_005",
+      "source_url": "https://www.royalsjerkspotdrivethru.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "website_verified",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-099",
+      "business_id": "business_008",
+      "source_url": "https://facebook.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "website_verified",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-100",
+      "business_id": "business_012",
+      "source_url": "https://babydhalroti.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "website_verified",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-101",
+      "business_id": "business_001",
+      "source_url": "https://m.yelp.com/biz/di-reggae-cafe-surrey",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-102",
+      "business_id": "business_001",
+      "source_url": "https://www.ubereats.com/ca/store/di-reggae-cafe/6WkCeooTT8mR1RKx-DTG9A",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "hours",
+        "delivery"
+      ]
+    },
+    {
+      "source_id": "SRC-103",
+      "business_id": "business_003",
+      "source_url": "https://m.yelp.com/biz/jambo-grill-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-104",
+      "business_id": "business_004",
+      "source_url": "https://dailyhive.com/vancouver/jamaican-mi-juicy-surrey",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "location",
+        "opening_date",
+        "food_truck_origin"
+      ]
+    },
+    {
+      "source_id": "SRC-105",
+      "business_id": "business_005",
+      "source_url": "https://www.tiktok.com/@royalsjerkspotdrivethru/video/7494034621642951991",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "social_media_active",
+        "phone",
+        "address"
+      ]
+    },
+    {
+      "source_id": "SRC-106",
+      "business_id": "business_006",
+      "source_url": "https://www.reddit.com/r/SurreyBC/comments/t1fxi9/tommies_jerk_in_cloverdale_is_the_real_deal/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "location_type",
+        "hours_limited",
+        "food_stand"
+      ]
+    },
+    {
+      "source_id": "SRC-107",
+      "business_id": "business_006",
+      "source_url": "https://blackrestaurantweeks.com/brw-campaigns/tommies-jerk/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "phone",
+        "menu",
+        "cuisine"
+      ]
+    },
+    {
+      "source_id": "SRC-108",
+      "business_id": "business_008",
+      "source_url": "https://m.yelp.com/biz/the-patty-shop-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-109",
+      "business_id": "business_009",
+      "source_url": "https://m.yelp.com/biz/the-lions-den-cafe-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours_closed_mon_tue"
+      ]
+    },
+    {
+      "source_id": "SRC-110",
+      "business_id": "business_010",
+      "source_url": "https://m.yelp.com/biz/the-loft-vancouver-2",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "waterfront"
+      ]
+    },
+    {
+      "source_id": "SRC-111",
+      "business_id": "business_010",
+      "source_url": "https://www.destinationvancouver.com/inspirations/food-and-drink/where-to-find-tasty-caribbean-food-in-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "owner_richie_hussett",
+        "live_music",
+        "jazz_sundays"
+      ]
+    },
+    {
+      "source_id": "SRC-112",
+      "business_id": "business_011",
+      "source_url": "https://m.yelp.com/biz/rehanahs-roti-and-trinidadian-port-moody",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-113",
+      "business_id": "business_013",
+      "source_url": "https://www.destinationvancouver.com/inspirations/food-and-drink/where-to-find-tasty-caribbean-food-in-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "ghost_kitchen",
+        "catering",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-114",
+      "business_id": "business_019",
+      "source_url": "https://www.destinationvancouver.com/inspirations/food-and-drink/where-to-find-tasty-caribbean-food-in-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "cuisine",
+        "renovations_2023"
+      ]
+    },
+    {
+      "source_id": "SRC-115",
+      "business_id": "business_007",
+      "source_url": "https://www.vancouversun.com/news/staff-blogs/my-review-of-calabash-bistro-caribbean-food",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "chef_background",
+        "menu_history",
+        "cuisine_description"
+      ]
+    },
+    {
+      "source_id": "SRC-116",
+      "business_id": "business_002",
+      "source_url": "https://www.zomi.menu/shop/riddimspice",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "rating",
+        "price_range",
+        "features"
+      ]
+    },
+    {
+      "source_id": "SRC-117",
+      "business_id": "business_010",
+      "source_url": "https://www.eatingvancouver.ca/restaurant/the-loft-lounge/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "rating"
+      ]
+    },
+    {
+      "source_id": "SRC-118",
+      "business_id": "business_012",
+      "source_url": "https://m.yelp.com/biz/baby-dhal-roti-shop-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours_before_closure"
+      ]
+    },
+    {
+      "source_id": "SRC-119",
+      "business_id": "business_001",
+      "source_url": "https://www.google.com/maps/place/Di+Reggae+Cafe",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-120",
+      "business_id": "business_002",
+      "source_url": "https://www.google.com/maps/place/Riddim+%26+Spice",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-121",
+      "business_id": "business_002",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g154943-d14990354-Reviews-Riddim_Spice-Vancouver_British_Columbia.html",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "menu",
+        "atmosphere",
+        "reviews"
+      ]
+    },
+    {
+      "source_id": "SRC-122",
+      "business_id": "business_003",
+      "source_url": "https://www.google.com/maps/place/Jambo+Grill+%26+Paan+House",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-123",
+      "business_id": "business_005",
+      "source_url": "https://www.google.com/maps/place/Royals+Jerk+Spot+Drive+Thru",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-124",
+      "business_id": "business_005",
+      "source_url": "https://www.instagram.com/royalsjerkspotdrivethru",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "social_media",
+        "photos",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-125",
+      "business_id": "business_006",
+      "source_url": "https://www.google.com/maps/place/Tommie's+Jerk",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-126",
+      "business_id": "business_008",
+      "source_url": "https://www.google.com/maps/place/The+Patty+Shop",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-127",
+      "business_id": "business_011",
+      "source_url": "https://www.google.com/maps/place/Rehanah's+Roti+Trinidadian",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-128",
+      "business_id": "business_012",
+      "source_url": "https://www.yelp.com/biz/baby-dhal-roti-shop-vancouver-2",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "reviews",
+        "menu",
+        "closure"
+      ]
+    },
+    {
+      "source_id": "SRC-129",
+      "business_id": "business_002",
+      "source_url": "https://riddimspice.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "name",
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-130",
+      "business_id": "business_002",
+      "source_url": "https://m.yelp.com/biz/riddim-and-spice-vancouver",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours",
+        "atmosphere"
+      ]
+    },
+    {
+      "source_id": "SRC-131",
+      "business_id": "business_004",
+      "source_url": "https://jamaicanmijuicy.ca",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "name",
+        "menu",
+        "catering",
+        "festival_history"
+      ]
+    },
+    {
+      "source_id": "SRC-132",
+      "business_id": "business_005",
+      "source_url": "https://www.royalsjerkspotdrivethru.com",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "name",
+        "address",
+        "phone",
+        "hours"
+      ]
+    },
+    {
+      "source_id": "SRC-133",
+      "business_id": "business_007",
+      "source_url": "https://globalnews.ca/news/11244345/calabash-bistro-downtown-eastside-war-zone/",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "owner_name",
+        "at_risk_status",
+        "dtse_concerns",
+        "catering_focus"
+      ]
+    },
+    {
+      "source_id": "SRC-134",
+      "business_id": "business_008",
+      "source_url": "https://www.cbc.ca/news/canada/british-columbia/still-standing-the-patty-shop-1.5021966",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "owner_names",
+        "history_40_years",
+        "location",
+        "cash_cards"
+      ]
+    },
+    {
+      "source_id": "SRC-135",
+      "business_id": "business_008",
+      "source_url": "https://maps.apple.com/place?place-id=IC6CE1F231F4FB628",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "address",
+        "phone",
+        "hours",
+        "payment"
+      ]
+    },
+    {
+      "source_id": "SRC-136",
+      "business_id": "business_001",
+      "source_url": "https://direggaecafe.ca",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "name",
+        "address",
+        "phone",
+        "hours",
+        "menu"
+      ]
+    },
+    {
+      "source_id": "SRC-137",
+      "business_id": "business_009",
+      "source_url": "https://www.cbc.ca/news/canada/british-columbia/friends-family-come-together-to-save-iconic-lion-s-den-caf%C3%A9-1.4015318",
+      "classification": "VERIFIED",
+      "date_checked": "2026-08-22",
+      "facts_confirmed": [
+        "owner_ken_brooks",
+        "stroke",
+        "uncertain_future",
+        "japaribbean",
+        "fundraiser"
+      ]
+    }
+  ]
+}

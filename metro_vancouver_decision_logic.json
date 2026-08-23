@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-08-22",
+  "query_types": {
+    "first_time": {
+      "query_type_id": "first_time",
+      "name": "First-Time Visitor",
+      "description": "User has never eaten Caribbean food before",
+      "process_steps": [
+        "Acknowledge their courage for trying something new",
+        "Recommend the beginner guide: guide_first_timer",
+        "Suggest mild spice level (0-1)",
+        "Recommend businesses with approachable atmospheres: business_002, business_001, business_008",
+        "Suggest dishes: dish_jerk_chicken (mild), dish_beef_patty, dish_rice_peas, dish_fried_plantain",
+        "Warn about scotch bonnet heat and advise asking for mild",
+        "Suggest drinks: ginger beer, Ting, pineapple juice"
+      ],
+      "filter_rules": {
+        "spice_level_max": 1,
+        "exclude_at_risk": false,
+        "exclude_closed": true,
+        "family_friendly_preferred": true,
+        "price_preference": "$"
+      }
+    },
+    "spice_preference": {
+      "query_type_id": "spice_preference",
+      "name": "Spice Preference",
+      "description": "User wants food at a specific heat level",
+      "process_steps": [
+        "Determine user's spice tolerance (0-4 scale)",
+        "Reference guide_spice_levels",
+        "Filter dishes by spice_level <= user_max",
+        "Recommend businesses that serve those dishes",
+        "Advise asking for sauce on side if borderline"
+      ],
+      "filter_rules": {
+        "spice_level_max": "USER_INPUT",
+        "exclude_at_risk": false,
+        "exclude_closed": true
+      }
+    },
+    "family_dining": {
+      "query_type_id": "family_dining",
+      "name": "Family Dining",
+      "description": "User is dining with children or family group",
+      "process_steps": [
+        "Reference guide_family_dining",
+        "Prioritize family_friendly=True businesses",
+        "Recommend mild dishes (spice_level 0-1)",
+        "Suggest shareable items",
+        "Warn about bones in oxtail for young children",
+        "Recommend drive-thru or food court for convenience"
+      ],
+      "filter_rules": {
+        "spice_level_max": 1,
+        "family_friendly": true,
+        "exclude_at_risk": false,
+        "exclude_closed": true,
+        "alcohol": "not_required"
+      }
+    },
+    "dietary_needs": {
+      "query_type_id": "dietary_needs",
+      "name": "Dietary Needs",
+      "description": "User has specific dietary restrictions",
+      "process_steps": [
+        "Identify restriction: vegetarian, vegan, gluten-free, halal, dairy-free, nut allergy",
+        "Reference guide_dietary_needs",
+        "CRITICAL: If halal, flag business_003 as DISPUTED — do not recommend without certification",
+        "Filter dishes by dietary_tags",
+        "Filter businesses by dietary options",
+        "Always advise calling ahead to confirm"
+      ],
+      "filter_rules": {
+        "dietary_tags": "USER_INPUT",
+        "exclude_halal_disputed": true,
+        "exclude_closed": true
+      }
+    },
+    "date_night": {
+      "query_type_id": "date_night",
+      "name": "Date Night",
+      "description": "User wants a romantic or special occasion meal",
+      "process_steps": [
+        "Recommend atmospheric venues with live music or unique settings",
+        "Prioritize: business_007 (Calabash Bistro — live music, full bar), business_010 (The Loft Lounge — waterfront, jazz)",
+        "Suggest shareable appetizers: pholourie, coconut dumplings, plantain",
+        "Recommend rum-based cocktails if available",
+        "Warn about DTES safety concerns for business_007",
+        "Suggest reservations where available"
+      ],
+      "filter_rules": {
+        "atmosphere": "upscale_or_unique",
+        "alcohol": true,
+        "exclude_closed": true,
+        "exclude_at_risk": false
+      }
+    },
+    "catering": {
+      "query_type_id": "catering",
+      "name": "Catering",
+      "description": "User needs food for an event or group",
+      "process_steps": [
+        "Determine group size and event type",
+        "Identify businesses with catering=True",
+        "Recommend: business_004 (Jamaican Mi Juicy — festival experience), business_007 (Calabash Bistro — established catering), business_013 (Yardie Grabz — ghost kitchen catering)",
+        "Suggest buffet-style: jerk chicken, curry goat, rice and peas, plantain, patties",
+        "Advise ordering 48+ hours ahead",
+        "Confirm dietary needs of group"
+      ],
+      "filter_rules": {
+        "catering": true,
+        "exclude_closed": true
+      }
+    },
+    "group_dining": {
+      "query_type_id": "group_dining",
+      "name": "Group Dining",
+      "description": "Large group (6+ people)",
+      "process_steps": [
+        "Recommend businesses with group-friendly atmosphere",
+        "Prioritize: business_002 (Riddim & Spice — good for groups, outdoor seating), business_007 (Calabash Bistro — large space, live music)",
+        "Suggest variety order: multiple proteins, sides, and patties",
+        "Advise calling ahead for large groups",
+        "Recommend family-style sharing"
+      ],
+      "filter_rules": {
+        "group_friendly": true,
+        "exclude_closed": true
+      }
+    },
+    "dish_comparison": {
+      "query_type_id": "dish_comparison",
+      "name": "Dish Comparison",
+      "description": "User wants to compare two dishes",
+      "process_steps": [
+        "Retrieve dish records for both items",
+        "Compare: spice_level, cuisine_origin, dietary_tags, price_range",
+        "Explain key differences in preparation and flavor",
+        "Recommend based on user preferences",
+        "Suggest where to try each"
+      ],
+      "filter_rules": {}
+    },
+    "restaurant_comparison": {
+      "query_type_id": "restaurant_comparison",
+      "name": "Restaurant Comparison",
+      "description": "User wants to compare two restaurants",
+      "process_steps": [
+        "Retrieve business records for both",
+        "Compare: cuisine, price, atmosphere, location, verification_status",
+        "Highlight unique dishes at each",
+        "Flag any warnings (at-risk, disputed claims)",
+        "Recommend based on user priorities"
+      ],
+      "filter_rules": {}
+    },
+    "if_you_like_x": {
+      "query_type_id": "if_you_like_x",
+      "name": "If You Like X, Try Y",
+      "description": "User likes a specific dish and wants similar recommendations",
+      "process_steps": [
+        "Identify the dish's cuisine, spice_level, and key flavors",
+        "Find dishes with similar profiles",
+        "Recommend progression: similar → slightly more adventurous",
+        "Suggest businesses that serve the recommended dishes"
+      ],
+      "filter_rules": {}
+    },
+    "general_recommendation": {
+      "query_type_id": "general_recommendation",
+      "name": "General Recommendation",
+      "description": "Open-ended request for Caribbean food recommendations",
+      "process_steps": [
+        "Ask clarifying questions: location preference, spice tolerance, occasion, dietary needs",
+        "If no clarification, default to beginner-friendly recommendations",
+        "Recommend 2-3 businesses with variety",
+        "Include one 'safe' option and one 'adventurous' option",
+        "Always mention verification status"
+      ],
+      "filter_rules": {
+        "exclude_closed": true,
+        "verification_status_preference": [
+          "VERIFIED",
+          "VERIFIED_WITH_WARNINGS",
+          "PARTIALLY_VERIFIED"
+        ]
+      }
+    }
+  }
+}

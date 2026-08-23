@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-08-22",
+  "gaps": [
+    {
+      "gap_id": "GAP-001",
+      "category": "MISSING_BUSINESSES",
+      "description": "Only 20 of 35 business IDs have any data. 15 IDs (business_021 through business_035) are completely empty.",
+      "impact": "Directory is 57% complete. Cannot fulfill '35 businesses' claim without recovery or research.",
+      "proposed_resolution": "Search existing project files, check with Andre for previous data exports, or conduct fresh research on remaining Caribbean businesses in Metro Vancouver."
+    },
+    {
+      "gap_id": "GAP-002",
+      "category": "HALAL_VERIFICATION",
+      "description": "Jambo Grill (business_003) halal status is disputed with conflicting claims from owner and former staff.",
+      "impact": "Cannot safely recommend to halal-observant diners. Risk of misrepresentation.",
+      "proposed_resolution": "Obtain independent halal certification documentation from owner. If unavailable, mark as NOT HALAL."
+    },
+    {
+      "gap_id": "GAP-003",
+      "category": "AT_RISK_BUSINESSES",
+      "description": "Calabash Bistro (business_007) and Lion's Den Cafe (business_009) are publicly at risk of closure.",
+      "impact": "Recommendations may send customers to closed businesses. User experience damage.",
+      "proposed_resolution": "Phone verification of both businesses within 30 days. Monitor news for closure announcements."
+    },
+    {
+      "gap_id": "GAP-004",
+      "category": "CLOSED_BUSINESS_HANDLING",
+      "description": "Baby Dhal Roti Shop (business_012) closed May 2026 but is still in directory with stable ID.",
+      "impact": "Users may attempt to visit a closed business.",
+      "proposed_resolution": "Keep record with CLOSED status (preserves ID stability). Add closure date and redirect note. Verify if reopened under new name/owner."
+    },
+    {
+      "gap_id": "GAP-005",
+      "category": "GHOST_KITCHEN_DATA",
+      "description": "Yardie Grabz (business_013) has no fixed address or phone. Elbo Patties (business_015) has no central kitchen address.",
+      "impact": "Cannot provide directions or direct contact. Limits utility.",
+      "proposed_resolution": "Search delivery platforms for ghost kitchen addresses. Contact catering email if available."
+    },
+    {
+      "gap_id": "GAP-006",
+      "category": "SEASONAL_VENDOR_TRACKING",
+      "description": "MJ's Caribbean Cuisine (business_016) and Morgan's Harbour (business_017) are farmers market vendors with rotating schedules.",
+      "impact": "Cannot provide reliable hours or locations.",
+      "proposed_resolution": "Integrate with Vancouver Farmers Markets vendor schedule API or manual seasonal updates."
+    },
+    {
+      "gap_id": "GAP-007",
+      "category": "CUBAN_RESTAURANT_STATUS",
+      "description": "Havana Vancouver (business_019) was undergoing renovations as of 2023. No 2026 confirmation found.",
+      "impact": "May be closed or relocated.",
+      "proposed_resolution": "Phone call or visit to 1212 Commercial Drive to verify status."
+    },
+    {
+      "gap_id": "GAP-008",
+      "category": "CROSS_CUISINE_COVERAGE",
+      "description": "Directory focuses heavily on Jamaican and Trinidadian. Limited Guyanese, Cuban, Haitian, and other Caribbean cuisines.",
+      "impact": "Incomplete representation of Caribbean diversity in Metro Vancouver.",
+      "proposed_resolution": "Research additional cuisines: Haitian, Barbadian, Grenadian, Dominican, etc."
+    },
+    {
+      "gap_id": "GAP-009",
+      "category": "PRICE_DATA",
+      "description": "Most businesses lack verified price ranges for specific dishes.",
+      "impact": "Advisory cannot give accurate budget guidance.",
+      "proposed_resolution": "Menu scraping from delivery platforms or direct menu photography."
+    },
+    {
+      "gap_id": "GAP-010",
+      "category": "ACCESSIBILITY_DATA",
+      "description": "No business has verified wheelchair accessibility, washroom, or sensory information.",
+      "impact": "Cannot serve users with accessibility needs.",
+      "proposed_resolution": "Direct inquiry to each business or on-site audit."
+    }
+  ]
+}

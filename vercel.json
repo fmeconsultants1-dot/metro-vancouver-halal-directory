@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/directory/index.html"
+    },
+    {
+      "src": "/directory",
+      "dest": "/directory/index.html"
+    },
+    {
+      "src": "/advisory",
+      "dest": "/advisory/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ]
+}

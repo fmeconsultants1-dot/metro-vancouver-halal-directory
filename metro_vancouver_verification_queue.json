@@ -1,0 +1,1006 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-08-22",
+  "total_items": 111,
+  "items": [
+    {
+      "queue_id": "VQ-001",
+      "business_id": "business_003",
+      "missing_field": "halal_certification",
+      "priority": "CRITICAL",
+      "verification_method": "Contact owner directly for halal certification documentation. Do not rely on verbal claims.",
+      "status": "OPEN",
+      "notes": "Multiple former staff allege mixed halal/non-halal suppliers. Owner denies on Zabihah. Independent certification required."
+    },
+    {
+      "queue_id": "VQ-002",
+      "business_id": "business_020",
+      "missing_field": "operating_status_2026",
+      "priority": "CRITICAL",
+      "verification_method": "Phone call or in-person visit to confirm open/closed status.",
+      "status": "OPEN",
+      "notes": "Last verified 2019. No recent data found. Must confirm before any recommendation."
+    },
+    {
+      "queue_id": "VQ-003",
+      "business_id": "business_020",
+      "missing_field": "all_fields",
+      "priority": "CRITICAL",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-004",
+      "business_id": "business_020",
+      "missing_field": "operating_status_2026",
+      "priority": "CRITICAL",
+      "verification_method": "Phone call or in-person visit required",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-005",
+      "business_id": "business_003",
+      "missing_field": "owner_halal_certification",
+      "priority": "CRITICAL",
+      "verification_method": "Request owner provide independent halal certification documentation. Do not accept verbal claims.",
+      "status": "OPEN",
+      "notes": "Multiple allegations of non-halal practices from former staff."
+    },
+    {
+      "queue_id": "VQ-006",
+      "business_id": "business_019",
+      "missing_field": "operating_status_2026",
+      "priority": "HIGH",
+      "verification_method": "Phone call or visit to 1212 Commercial Drive.",
+      "status": "OPEN",
+      "notes": "Closed for renovations until Jan 2025 per 2023 article. No 2026 data found."
+    },
+    {
+      "queue_id": "VQ-007",
+      "business_id": "business_014",
+      "missing_field": "all_fields",
+      "priority": "HIGH",
+      "verification_method": "Web search, phone directory, social media.",
+      "status": "OPEN",
+      "notes": "Only name found on Yelp. No address, phone, or menu recovered."
+    },
+    {
+      "queue_id": "VQ-008",
+      "business_id": "business_014",
+      "missing_field": "all_fields",
+      "priority": "HIGH",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-009",
+      "business_id": "business_007",
+      "missing_field": "exact_hours_2026",
+      "priority": "HIGH",
+      "verification_method": "Phone call during typical lunch/dinner hours",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-010",
+      "business_id": "business_009",
+      "missing_field": "exact_hours_2026",
+      "priority": "HIGH",
+      "verification_method": "Phone call to confirm current hours",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-011",
+      "business_id": "business_013",
+      "missing_field": "ghost_kitchen_location",
+      "priority": "HIGH",
+      "verification_method": "Search Uber Eats, DoorDash for kitchen address",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-012",
+      "business_id": "business_013",
+      "missing_field": "phone_number",
+      "priority": "HIGH",
+      "verification_method": "Find contact number for catering inquiries",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-013",
+      "business_id": "business_014",
+      "missing_field": "address_location",
+      "priority": "HIGH",
+      "verification_method": "Search business directories, Yelp, Google Maps",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-014",
+      "business_id": "business_014",
+      "missing_field": "phone_number",
+      "priority": "HIGH",
+      "verification_method": "Search phone directories",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-015",
+      "business_id": "business_014",
+      "missing_field": "operating_status",
+      "priority": "HIGH",
+      "verification_method": "Verify if still in business",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-016",
+      "business_id": "business_018",
+      "missing_field": "address_location",
+      "priority": "HIGH",
+      "verification_method": "Contact Calabash Bistro for sister location details",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-017",
+      "business_id": "business_018",
+      "missing_field": "phone_number",
+      "priority": "HIGH",
+      "verification_method": "Search for independent contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-018",
+      "business_id": "business_019",
+      "missing_field": "operating_status_2026",
+      "priority": "HIGH",
+      "verification_method": "Phone call or visit to 1212 Commercial Drive",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-019",
+      "business_id": "business_020",
+      "missing_field": "address_location",
+      "priority": "HIGH",
+      "verification_method": "Search current directories",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-020",
+      "business_id": "business_020",
+      "missing_field": "phone_number",
+      "priority": "HIGH",
+      "verification_method": "Search phone directories",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-021",
+      "business_id": "business_007",
+      "missing_field": "current_operating_hours",
+      "priority": "HIGH",
+      "verification_method": "Phone call during business hours or visit to 428 Carrall St.",
+      "status": "OPEN",
+      "notes": "At-risk status per Global News June 2025. Uber Eats closed Aug 2025. May have reduced hours or shifted to catering-only."
+    },
+    {
+      "queue_id": "VQ-022",
+      "business_id": "business_009",
+      "missing_field": "current_operating_status",
+      "priority": "HIGH",
+      "verification_method": "Phone call to (604) 873-4555 or visit to 651 E 15th Ave.",
+      "status": "OPEN",
+      "notes": "Owner Ken Brooks had stroke 2016+. Fundraising ongoing. Kitchen needs upgrade. May be closed or limited hours."
+    },
+    {
+      "queue_id": "VQ-023",
+      "business_id": "business_016",
+      "missing_field": "all_fields",
+      "priority": "MEDIUM",
+      "verification_method": "Check Vancouver Farmers Markets vendor schedules.",
+      "status": "OPEN",
+      "notes": "Seasonal vendor. No fixed address."
+    },
+    {
+      "queue_id": "VQ-024",
+      "business_id": "business_017",
+      "missing_field": "all_fields",
+      "priority": "MEDIUM",
+      "verification_method": "Check Vancouver Farmers Markets vendor schedules.",
+      "status": "OPEN",
+      "notes": "Seasonal vendor based in Port Coquitlam."
+    },
+    {
+      "queue_id": "VQ-025",
+      "business_id": "business_007",
+      "missing_field": "hours",
+      "priority": "HIGH",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-026",
+      "business_id": "business_009",
+      "missing_field": "hours",
+      "priority": "HIGH",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-027",
+      "business_id": "business_016",
+      "missing_field": "all_fields",
+      "priority": "MEDIUM",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-028",
+      "business_id": "business_017",
+      "missing_field": "all_fields",
+      "priority": "MEDIUM",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-029",
+      "business_id": "business_018",
+      "missing_field": "all_fields",
+      "priority": "MEDIUM",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-030",
+      "business_id": "business_019",
+      "missing_field": "hours",
+      "priority": "HIGH",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-031",
+      "business_id": "business_006",
+      "missing_field": "exact_location",
+      "priority": "HIGH",
+      "verification_method": "Confirm current stand location — multiple addresses listed",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-032",
+      "business_id": "business_007",
+      "missing_field": "dine_in_status",
+      "priority": "HIGH",
+      "verification_method": "Confirm if dining room is still open",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-033",
+      "business_id": "business_009",
+      "missing_field": "dine_in_status",
+      "priority": "HIGH",
+      "verification_method": "Confirm if dining room is operational",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-034",
+      "business_id": "business_015",
+      "missing_field": "phone_number",
+      "priority": "MEDIUM",
+      "verification_method": "Search for business contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-035",
+      "business_id": "business_016",
+      "missing_field": "market_schedule_2026",
+      "priority": "HIGH",
+      "verification_method": "Check Vancouver Farmers Markets vendor list",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-036",
+      "business_id": "business_017",
+      "missing_field": "market_schedule_2026",
+      "priority": "HIGH",
+      "verification_method": "Check Vancouver Farmers Markets vendor list",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-037",
+      "business_id": "business_019",
+      "missing_field": "phone_number",
+      "priority": "MEDIUM",
+      "verification_method": "Search for current phone",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-038",
+      "business_id": "business_004",
+      "missing_field": "phone_number",
+      "priority": "LOW",
+      "verification_method": "Check Guildford Town Centre directory or website",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-039",
+      "business_id": "business_018",
+      "missing_field": "address_phone_hours",
+      "priority": "MEDIUM",
+      "verification_method": "Contact Calabash Bistro for sister location details.",
+      "status": "OPEN",
+      "notes": "Sister to Calabash Bistro. No independent contact info found."
+    },
+    {
+      "queue_id": "VQ-040",
+      "business_id": "business_013",
+      "missing_field": "address_phone",
+      "priority": "MEDIUM",
+      "verification_method": "Ghost kitchen platforms (Uber Eats, DoorDash) or catering inquiry.",
+      "status": "OPEN",
+      "notes": "Ghost kitchen with no fixed address found. Catering contact needed."
+    },
+    {
+      "queue_id": "VQ-041",
+      "business_id": "business_015",
+      "missing_field": "address_phone",
+      "priority": "MEDIUM",
+      "verification_method": "Check The Drive Canteen or retail locations listed.",
+      "status": "OPEN",
+      "notes": "Available at multiple retail locations. No central kitchen address found."
+    },
+    {
+      "queue_id": "VQ-042",
+      "business_id": "business_006",
+      "missing_field": "consolidated_address",
+      "priority": "MEDIUM",
+      "verification_method": "Phone call to (604) 440-0261 to confirm current location.",
+      "status": "OPEN",
+      "notes": "Listed at 5337 180 St, 3033 King George Blvd, and 5674 176 St. Need to confirm which is current."
+    },
+    {
+      "queue_id": "VQ-043",
+      "business_id": "business_013",
+      "missing_field": "address",
+      "priority": "MEDIUM",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-044",
+      "business_id": "business_013",
+      "missing_field": "phone",
+      "priority": "MEDIUM",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-045",
+      "business_id": "business_015",
+      "missing_field": "address",
+      "priority": "MEDIUM",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-046",
+      "business_id": "business_003",
+      "missing_field": "online_ordering_platform",
+      "priority": "MEDIUM",
+      "verification_method": "Check Uber Eats, DoorDash, SkipTheDishes for listing",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-047",
+      "business_id": "business_003",
+      "missing_field": "delivery_availability",
+      "priority": "MEDIUM",
+      "verification_method": "Verify delivery options on platforms",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-048",
+      "business_id": "business_007",
+      "missing_field": "uber_eats_status",
+      "priority": "MEDIUM",
+      "verification_method": "Verify if Uber Eats has reopened",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-049",
+      "business_id": "business_009",
+      "missing_field": "kitchen_upgrade_status",
+      "priority": "MEDIUM",
+      "verification_method": "Inquire about kitchen renovation progress",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-050",
+      "business_id": "business_009",
+      "missing_field": "fundraiser_status",
+      "priority": "MEDIUM",
+      "verification_method": "Check if fundraising is still active",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-051",
+      "business_id": "business_013",
+      "missing_field": "email_contact",
+      "priority": "MEDIUM",
+      "verification_method": "Search for business email",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-052",
+      "business_id": "business_013",
+      "missing_field": "social_media_accounts",
+      "priority": "MEDIUM",
+      "verification_method": "Search Instagram/Facebook",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-053",
+      "business_id": "business_014",
+      "missing_field": "menu_items",
+      "priority": "MEDIUM",
+      "verification_method": "Search for menu photos or descriptions",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-054",
+      "business_id": "business_014",
+      "missing_field": "social_media_accounts",
+      "priority": "MEDIUM",
+      "verification_method": "Search Instagram/Facebook",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-055",
+      "business_id": "business_015",
+      "missing_field": "central_kitchen_address",
+      "priority": "MEDIUM",
+      "verification_method": "Contact The Drive Canteen for production location",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-056",
+      "business_id": "business_016",
+      "missing_field": "menu_items",
+      "priority": "MEDIUM",
+      "verification_method": "Visit market or search for menu",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-057",
+      "business_id": "business_016",
+      "missing_field": "contact_info",
+      "priority": "MEDIUM",
+      "verification_method": "Search for phone or email",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-058",
+      "business_id": "business_017",
+      "missing_field": "menu_items",
+      "priority": "MEDIUM",
+      "verification_method": "Visit market or search for menu",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-059",
+      "business_id": "business_017",
+      "missing_field": "contact_info",
+      "priority": "MEDIUM",
+      "verification_method": "Search for phone or email",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-060",
+      "business_id": "business_018",
+      "missing_field": "event_schedule",
+      "priority": "MEDIUM",
+      "verification_method": "Check social media for event listings",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-061",
+      "business_id": "business_019",
+      "missing_field": "hours_2026",
+      "priority": "MEDIUM",
+      "verification_method": "Verify current hours if open",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-062",
+      "business_id": "business_019",
+      "missing_field": "renovation_completion",
+      "priority": "MEDIUM",
+      "verification_method": "Confirm if renovations finished",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-063",
+      "business_id": "business_020",
+      "missing_field": "menu_items",
+      "priority": "MEDIUM",
+      "verification_method": "If operating, verify menu",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-064",
+      "business_id": "business_020",
+      "missing_field": "social_media_accounts",
+      "priority": "MEDIUM",
+      "verification_method": "Search for any online presence",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-065",
+      "business_id": "business_007",
+      "missing_field": "insurance_status",
+      "priority": "MEDIUM",
+      "verification_method": "Check if business insurance is current given DTES risks.",
+      "status": "OPEN",
+      "notes": "Owner cited insurance concerns in Global News interview."
+    },
+    {
+      "queue_id": "VQ-066",
+      "business_id": "business_009",
+      "missing_field": "health_inspection_records",
+      "priority": "MEDIUM",
+      "verification_method": "Request Vancouver Coastal Health inspection records.",
+      "status": "OPEN",
+      "notes": "Kitchen needs upgrade per fundraising materials."
+    },
+    {
+      "queue_id": "VQ-067",
+      "business_id": "business_001",
+      "missing_field": "email",
+      "priority": "LOW",
+      "verification_method": "Check website contact page or social media.",
+      "status": "OPEN",
+      "notes": "Phone and website confirmed. Email not listed."
+    },
+    {
+      "queue_id": "VQ-068",
+      "business_id": "business_002",
+      "missing_field": "email",
+      "priority": "LOW",
+      "verification_method": "Check website contact page.",
+      "status": "OPEN",
+      "notes": "Phone and website confirmed. Email not listed."
+    },
+    {
+      "queue_id": "VQ-069",
+      "business_id": "business_004",
+      "missing_field": "phone",
+      "priority": "LOW",
+      "verification_method": "Check food court directory or website.",
+      "status": "OPEN",
+      "notes": "Website and address confirmed. Phone not found."
+    },
+    {
+      "queue_id": "VQ-070",
+      "business_id": "business_010",
+      "missing_field": "hours",
+      "priority": "LOW",
+      "verification_method": "Phone call to (604) 602-1000.",
+      "status": "OPEN",
+      "notes": "Address and phone confirmed. Hours not found online."
+    },
+    {
+      "queue_id": "VQ-071",
+      "business_id": "business_011",
+      "missing_field": "website_email",
+      "priority": "LOW",
+      "verification_method": "Web search for official site or social media.",
+      "status": "OPEN",
+      "notes": "Phone and address confirmed. No website found."
+    },
+    {
+      "queue_id": "VQ-072",
+      "business_id": "business_001",
+      "missing_field": "accessibility",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-073",
+      "business_id": "business_001",
+      "missing_field": "reservations",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-074",
+      "business_id": "business_002",
+      "missing_field": "email",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-075",
+      "business_id": "business_002",
+      "missing_field": "catering",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-076",
+      "business_id": "business_003",
+      "missing_field": "website",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-077",
+      "business_id": "business_003",
+      "missing_field": "online_ordering",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-078",
+      "business_id": "business_004",
+      "missing_field": "phone",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-079",
+      "business_id": "business_004",
+      "missing_field": "hours",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-080",
+      "business_id": "business_005",
+      "missing_field": "email",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-081",
+      "business_id": "business_005",
+      "missing_field": "catering",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-082",
+      "business_id": "business_006",
+      "missing_field": "website",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-083",
+      "business_id": "business_006",
+      "missing_field": "dine_in",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-084",
+      "business_id": "business_007",
+      "missing_field": "website",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-085",
+      "business_id": "business_008",
+      "missing_field": "website",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-086",
+      "business_id": "business_008",
+      "missing_field": "email",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-087",
+      "business_id": "business_009",
+      "missing_field": "website",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-088",
+      "business_id": "business_010",
+      "missing_field": "hours",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-089",
+      "business_id": "business_010",
+      "missing_field": "website",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-090",
+      "business_id": "business_011",
+      "missing_field": "website",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-091",
+      "business_id": "business_011",
+      "missing_field": "email",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-092",
+      "business_id": "business_012",
+      "missing_field": "closure_date_exact",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-093",
+      "business_id": "business_012",
+      "missing_field": "replacement_business",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-094",
+      "business_id": "business_019",
+      "missing_field": "phone",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-095",
+      "business_id": "business_019",
+      "missing_field": "website",
+      "priority": "LOW",
+      "verification_method": "Research or direct contact",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-096",
+      "business_id": "business_001",
+      "missing_field": "accessibility_wheelchair",
+      "priority": "LOW",
+      "verification_method": "Call or visit to confirm wheelchair accessibility",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-097",
+      "business_id": "business_001",
+      "missing_field": "reservations_policy",
+      "priority": "LOW",
+      "verification_method": "Call to confirm if reservations accepted",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-098",
+      "business_id": "business_001",
+      "missing_field": "catering_services",
+      "priority": "LOW",
+      "verification_method": "Call to confirm catering availability",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-099",
+      "business_id": "business_001",
+      "missing_field": "outdoor_seating",
+      "priority": "LOW",
+      "verification_method": "Visit or check photos for outdoor seating",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-100",
+      "business_id": "business_001",
+      "missing_field": "payment_methods_exact",
+      "priority": "LOW",
+      "verification_method": "Verify accepted payment methods at point of sale",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-101",
+      "business_id": "business_001",
+      "missing_field": "email_contact",
+      "priority": "LOW",
+      "verification_method": "Check website contact page or social media",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-102",
+      "business_id": "business_002",
+      "missing_field": "accessibility_wheelchair",
+      "priority": "LOW",
+      "verification_method": "Call or visit to confirm wheelchair accessibility",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-103",
+      "business_id": "business_002",
+      "missing_field": "catering_services",
+      "priority": "LOW",
+      "verification_method": "Call to confirm catering availability",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-104",
+      "business_id": "business_002",
+      "missing_field": "email_contact",
+      "priority": "LOW",
+      "verification_method": "Check website contact page",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-105",
+      "business_id": "business_002",
+      "missing_field": "social_media_accounts",
+      "priority": "LOW",
+      "verification_method": "Search Instagram/Facebook for official accounts",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-106",
+      "business_id": "business_002",
+      "missing_field": "outdoor_seating_capacity",
+      "priority": "LOW",
+      "verification_method": "Count outdoor tables or check photos",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-107",
+      "business_id": "business_003",
+      "missing_field": "website_presence",
+      "priority": "LOW",
+      "verification_method": "Search for official website",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-108",
+      "business_id": "business_003",
+      "missing_field": "social_media_accounts",
+      "priority": "LOW",
+      "verification_method": "Search Instagram/Facebook for official accounts",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-109",
+      "business_id": "business_003",
+      "missing_field": "catering_services",
+      "priority": "LOW",
+      "verification_method": "Call to confirm catering availability",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-110",
+      "business_id": "business_003",
+      "missing_field": "accessibility_wheelchair",
+      "priority": "LOW",
+      "verification_method": "Call or visit to confirm wheelchair accessibility",
+      "status": "OPEN",
+      "notes": ""
+    },
+    {
+      "queue_id": "VQ-111",
+      "business_id": "business_003",
+      "missing_field": "reservations_policy",
+      "priority": "LOW",
+      "verification_method": "Call to confirm if reservations accepted",
+      "status": "OPEN",
+      "notes": ""
+    }
+  ]
+}
